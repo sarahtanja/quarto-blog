@@ -20,6 +20,7 @@ if ('tidyverse' %in% rownames(installed.packages()) == 'FALSE') install.packages
 ```
 
 ```{r message=FALSE, warning=FALSE}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
 library(tidyverse)
 ```
 
@@ -101,6 +102,10 @@ sd(microplastic_pieces)
 if ('hrbrthemes' %in% rownames(installed.packages()) == 'FALSE') install.packages('hrbrthemes')
 if ('viridis' %in% rownames(installed.packages()) == 'FALSE') install.packages('viridis')
 
+if(!requireNamespace("ggplot2", quietly = TRUE)){install.packages("ggplot2")}
+if(!requireNamespace("dplyr", quietly = TRUE)){install.packages("dplyr")}
+if(!requireNamespace("hrbrthemes", quietly = TRUE)){install.packages("hrbrthemes")}
+if(!requireNamespace("viridis", quietly = TRUE)){install.packages("viridis")}
 library(ggplot2)
 library(dplyr)
 library(hrbrthemes)

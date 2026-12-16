@@ -28,6 +28,9 @@ if (!require("leaflet", character.only = TRUE)){ install.packages("leaflet")}
 
 ```{r echo=TRUE, message=FALSE, warning=FALSE}
 ## load libraries
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("kableExtra", quietly = TRUE)){install.packages("kableExtra")}
+if(!requireNamespace("leaflet", quietly = TRUE)){install.packages("leaflet")}
 library(tidyverse)
 library(kableExtra)
 library(leaflet)

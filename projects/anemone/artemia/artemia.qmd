@@ -22,6 +22,8 @@ if (!require("kableExtra", character.only = TRUE)) { install.packages("kableExtr
 
 ```{r echo=TRUE, message=FALSE, warning=FALSE}
 ## load libraries
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("kableExtra", quietly = TRUE)){install.packages("kableExtra")}
 library(tidyverse)
 library(kableExtra)
 ```

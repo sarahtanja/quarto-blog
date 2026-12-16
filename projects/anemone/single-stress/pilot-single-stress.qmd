@@ -19,6 +19,8 @@ link-external-newwindow: true
 This summary serves as a broad overview and notes of the acute (48hour) single stressor polyvinyl chloride (PVC) and polypropylene (PP) leachate exposure to *Anthopleura elegantissima*.
 
 ```{r include=FALSE}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("vistime", quietly = TRUE)){install.packages("vistime")}
 library(tidyverse)
 library(vistime)
 ```
@@ -143,6 +145,9 @@ if ("dplyr" %in% rownames(installed.packages()) == 'FALSE') install.packages('dp
 if ("car" %in% rownames(installed.packages()) == 'FALSE') install.packages('car')
 
 # Load packages
+if(!requireNamespace("dplyr", quietly = TRUE)){install.packages("dplyr")}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("car", quietly = TRUE)){install.packages("car")}
 library(dplyr)
 library(tidyverse)
 library(car)

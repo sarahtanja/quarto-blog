@@ -66,6 +66,8 @@ if ("plotly" %in% rownames(installed.packages()) == 'FALSE') install.packages('p
 ## Load packages
 
 ```{r load-packages, cache=TRUE}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("plotly", quietly = TRUE)){install.packages("plotly")}
 library(tidyverse)
 library(plotly)
 ```

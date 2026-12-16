@@ -18,6 +18,9 @@ Describe the *Montipora capitata* coral colony collections under State of Hawai\
 #| message: false
 #| warning: false
 ## Load packages
+if(!requireNamespace("ggplotify", quietly = TRUE)){install.packages("ggplotify")}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("leaflet", quietly = TRUE)){install.packages("leaflet")}
 library(ggplotify)
 library(tidyverse)
 library(leaflet)

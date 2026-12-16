@@ -6,69 +6,40 @@
       "/projects/eelgrass.html",
       "/projects/embryos.html",
       "/projects/EPA506mix.html",
-      "/projects/nubbins.html"
+      "/projects/nubbins.html",
+      "/projects/hershman.html"
     ]
   },
   {
-    "listing": "/posts/projects/hershman.html",
+    "listing": "/projects/hershman.html",
     "items": [
-      "/posts/projects/hershman/arcgit.html",
-      "/posts/projects/hershman/background.html"
+      "/projects/hershman/spatial_sandbox/spatial_sandbox.html",
+      "/projects/hershman/arcgit.html",
+      "/projects/hershman/background/background.html"
     ]
   },
   {
-    "listing": "/posts/projects/coral-embryo-leachate.html",
+    "listing": "/projects/EPA506mix.html",
     "items": [
-      "/posts/projects/coral-embryo-leachate/transcriptomics/bioinformatics-pipeline/pipeline-overview.html",
-      "/posts/projects/coral-embryo-leachate/transcriptomics/previous-research/previous-research.html",
-      "/posts/projects/coral-embryo-leachate/scope/ontogenetic-development/ontogenetic-development.html",
-      "/posts/projects/coral-embryo-leachate/scope/annotate-scope-pics.html",
-      "/posts/projects/coral-embryo-leachate/scope/scope-stats.html",
-      "/posts/projects/coral-embryo-leachate/scope/nikon-scope.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/26aug2024-extraction/26aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/23aug2024-extraction/23aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/21aug2024-extraction/21aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/20aug2024-extraction/20aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/19aug2024-extraction/19aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/16aug2024-extraction/16aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/15aug2024-extraction/15aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/14aug2024-extraction/14aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/13aug2024-extraction/13aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/12aug2024-extraction/12aug2024-extraction.html",
-      "/posts/projects/coral-embryo-leachate/molecular-lab/embryo-extractions.html",
-      "/posts/projects/coral-embryo-leachate/wet-lab/bench-incubation.html",
-      "/posts/projects/coral-embryo-leachate/wet-lab/collection-acclimation.html",
-      "/posts/projects/coral-embryo-leachate/wet-lab/spawn-night.html"
+      "/projects/EPA506mix/choose-16S-primers/16Sprimers.html",
+      "/projects/EPA506mix/dna-rna-extractions/dna-rna-coral-extractions.html"
     ]
   },
   {
-    "listing": "/posts/projects/anemone.html",
+    "listing": "/projects/anemone.html",
     "items": [
-      "/posts/projects/anemone/chlorophyll/chlorophyll.html",
-      "/posts/projects/anemone/single-stress/pilot-single-stress.html",
-      "/posts/projects/anemone/about-anemones/about-anemone.html",
-      "/posts/projects/anemone/plan/experiment-schedule.html",
-      "/posts/projects/anemone/making-chambers/making-chambers.html",
-      "/posts/projects/anemone/field-collection/30MAR24-alki.html",
-      "/posts/projects/anemone/field-collection/18MAR24-owens-beach.html",
-      "/posts/projects/anemone/heat-stress/heat-wave.html",
-      "/posts/projects/anemone/leachate-protocol/leachate-protocol.html",
-      "/posts/projects/anemone/tanks/tanks.html",
-      "/posts/projects/anemone/photosynth-pam/photosynth-pam.html",
-      "/posts/projects/anemone/plan/project-planning.html"
-    ]
-  },
-  {
-    "listing": "/posts/projects/coral-leachate-heat.html",
-    "items": [
-      "/posts/projects/coral-leachate-heat/hobo-calibrations/hobo-calibrations.html",
-      "/posts/projects/coral-leachate-heat/log.html"
-    ]
-  },
-  {
-    "listing": "/posts/projects/coral-pae-temp.html",
-    "items": [
-      "/posts/projects/coral-pae-temp/dna-rna-extractions/dna-rna-coral-extractions.html"
+      "/projects/anemone/chlorophyll/chlorophyll.html",
+      "/projects/anemone/single-stress/pilot-single-stress.html",
+      "/projects/anemone/about-anemones/about-anemone.html",
+      "/projects/anemone/plan/experiment-schedule.html",
+      "/projects/anemone/making-chambers/making-chambers.html",
+      "/projects/anemone/field-collection/30MAR24-alki.html",
+      "/projects/anemone/field-collection/18MAR24-owens-beach.html",
+      "/projects/anemone/heat-stress/heat-wave.html",
+      "/projects/anemone/leachate-protocol/leachate-protocol.html",
+      "/projects/anemone/tanks/tanks.html",
+      "/projects/anemone/photosynth-pam/photosynth-pam.html",
+      "/projects/anemone/plan/project-planning.html"
     ]
   },
   {
@@ -98,55 +69,6 @@
       "/posts/coral-pae-devo/index.html",
       "/posts/extractions-overview/index.html",
       "/posts/thesis/committee-1/index.html"
-    ]
-  },
-  {
-    "listing": "/posts/projects/eelgrass/eelgrass.html",
-    "items": []
-  },
-  {
-    "listing": "/posts/projects/eelgrass.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/nubbins/coral-leachate-heat.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/hershman/hershman.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/EPA506mix/coral-pae-temp.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/eelgrass/eelgrass.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/anemone/anemone.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/embryos/coral-embryo-leachate.html",
-    "items": []
-  },
-  {
-    "listing": "/projects/anemone.html",
-    "items": [
-      "/projects/anemone/chlorophyll/chlorophyll.html",
-      "/projects/anemone/single-stress/pilot-single-stress.html",
-      "/projects/anemone/about-anemones/about-anemone.html",
-      "/projects/anemone/plan/experiment-schedule.html",
-      "/projects/anemone/making-chambers/making-chambers.html",
-      "/projects/anemone/field-collection/30MAR24-alki.html",
-      "/projects/anemone/field-collection/18MAR24-owens-beach.html",
-      "/projects/anemone/heat-stress/heat-wave.html",
-      "/projects/anemone/leachate-protocol/leachate-protocol.html",
-      "/projects/anemone/tanks/tanks.html",
-      "/projects/anemone/photosynth-pam/photosynth-pam.html",
-      "/projects/anemone/plan/project-planning.html"
     ]
   },
   {
@@ -180,22 +102,10 @@
     ]
   },
   {
-    "listing": "/projects/EPA506mix.html",
-    "items": [
-      "/projects/EPA506mix/choose-16S-primers/16Sprimers.html",
-      "/projects/EPA506mix/dna-rna-extractions/dna-rna-coral-extractions.html"
-    ]
-  },
-  {
-    "listing": "/projects/hershman.html",
-    "items": [
-      "/projects/hershman/spatial_sandbox/spatial_sandbox.html",
-      "/projects/hershman/arcgit.html",
-      "/projects/hershman/background/background.html"
-    ]
-  },
-  {
     "listing": "/projects/nubbins.html",
-    "items": []
+    "items": [
+      "/projects/nubbins/hobo-calibrations/hobo-calibrations.html",
+      "/projects/nubbins/log.html"
+    ]
   }
 ]

@@ -1,20 +1,5 @@
 {
   "listingMap": {
-    "posts\\projects\\anemone.qmd": [
-      "anemone"
-    ],
-    "posts\\projects\\coral-embryo-leachate.qmd": [
-      "coral-embryo-leachate"
-    ],
-    "posts\\projects\\coral-leachate-heat.qmd": [
-      "coral-leachate-heat"
-    ],
-    "posts\\projects\\coral-pae-temp.qmd": [
-      "coral-pae-temp"
-    ],
-    "posts\\projects\\hershman.qmd": [
-      "hershman"
-    ],
     "posts.qmd": [
       "posts/**/*.qmd",
       "!posts/projects/anemone.qmd",
@@ -22,55 +7,6 @@
       "!posts/projects/coral-leachate-heat.qmd",
       "!posts/projects/coral-pae-temp.qmd",
       "!posts/projects/hershman.qmd"
-    ],
-    "projects.qmd": [
-      "posts/projects/anemone.qmd",
-      "posts/projects/coral-pae-temp.qmd",
-      "posts/projects/coral-leachate-heat.qmd",
-      "posts/projects/coral-embryo-leachate.qmd",
-      "posts/projects/hershman.qmd",
-      "projects/anemone.qmd",
-      "projects/coral-pae-temp.qmd",
-      "projects/coral-leachate-heat.qmd",
-      "projects/coral-embryo-leachate.qmd",
-      "projects/hershman.qmd",
-      "projects/eelgrass/eelgrass.qmd",
-      "projects/anemanemone.qmd",
-      "projects/pthalates/coral-pae-temp.qmd",
-      "projects/embryo/coral-embryo-leachate.qmd",
-      "projects/hershman/hershman.qmd",
-      "projects/anemone/anemone.qmd",
-      "projects/EPA506mix/coral-pae-temp.qmd",
-      "projects/nubbins/coral-leachate-heat.qmd",
-      "projects/embryos/coral-embryo-leachate.qmd",
-      "projects/eelgrass.qmd",
-      "projects/embryos.qmd",
-      "projects/EPA506mix.qmd",
-      "projects/nubbins.qmd"
-    ],
-    "posts\\projects\\eelgrass\\eelgrass.qmd": [
-      "eelgrass"
-    ],
-    "posts\\projects\\eelgrass.qmd": [
-      "eelgrass"
-    ],
-    "projects\\anemone\\anemone.qmd": [
-      "anemone"
-    ],
-    "projects\\eelgrass\\eelgrass.qmd": [
-      "eelgrass"
-    ],
-    "projects\\embryos\\coral-embryo-leachate.qmd": [
-      "coral-embryo-leachate"
-    ],
-    "projects\\EPA506mix\\coral-pae-temp.qmd": [
-      "coral-pae-temp"
-    ],
-    "projects\\hershman\\hershman.qmd": [
-      "hershman"
-    ],
-    "projects\\nubbins\\coral-leachate-heat.qmd": [
-      "coral-leachate-heat"
     ],
     "projects\\anemone.qmd": [
       "anemone"
@@ -88,8 +24,15 @@
       "hershman"
     ],
     "projects\\nubbins.qmd": [
-      "coral-leachate-heat",
       "nubbins"
+    ],
+    "projects.qmd": [
+      "projects/anemone.qmd",
+      "projects/eelgrass.qmd",
+      "projects/embryos.qmd",
+      "projects/EPA506mix.qmd",
+      "projects/nubbins.qmd",
+      "projects/hershman.qmd"
     ]
   }
 }

@@ -122,9 +122,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-date','listing-title','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: [],
+      searchColumns: ["listing-date","listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -175,7 +175,7 @@ window.Quarto = {
 
 <meta property="og:title" content="Photophysiology of a coral symbiont under multiple stressors – Sarah Tanja’s Open Lab Notebook - Home">
 <meta property="og:description" content="Exploring Montipora capitata coral symbiont photosynthesis under PVC leachate and thermal stress exposures">
-<meta property="og:image" content="https://sarahtanja.github.io/quarto-blog/projects/coral-leachate-heat-tanks.jpg">
+<meta property="og:image" content="https://sarahtanja.github.io/quarto-blog/projects/nubbins/coral-leachate-heat-tanks.jpg">
 <meta property="og:site_name" content="Sarah Tanja’s Open Lab Notebook - Home">
 </head>
 
@@ -442,7 +442,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(0)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y29yYWw=">coral <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHJvdG9jb2xz">protocols <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVjb3Jkcw==">records <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
@@ -453,7 +453,7 @@ window.Quarto = {
 
 <div class="quarto-about-trestles column-page-left">
   <div class="about-entity">
-    <img src="coral-leachate-heat-tanks.jpg" class="about-image
+    <img src="nubbins/coral-leachate-heat-tanks.jpg" class="about-image
   rounded " style="width: 20em;">
 
     <div class="about-links">
@@ -468,6 +468,7 @@ window.Quarto = {
 <p>This project is a multiple-stressor experiment conducted in July 2024 at the Hawaii Institute of Marine Biology (HIMB) in Kaneohe Bay.</p>
 </div>
 <p>In this experiment, I exposed a total of 60 coral nubbins to PVC leachate and thermal stress for 96 hours. I measured the performance of the coral symbionts’ photosynthetic efficiency (Fv/Fm), and non-photochemical quenching (via quasi dark-adapted rapid light curves) daily with the Walz Diving PAM II during the exposure. At the end of the 96 hour exposure, I flash-froze whole nubbins in liquid nitrogen to conduct RNAseq analysis of the symbiont’s gene expression.</p>
+<p><strong>Unfortunately, in this experiment, a subset of control nubbins were accidentally swapped into the ‘high exposure’ tank, requiring dropping the group, and leaving us with an unbalanced experimental design.</strong></p>
 <p>The data and code files for this project are organized on GitHub at <a href="https://github.com/sarahtanja/coral-leachate-heat" class="uri">https://github.com/sarahtanja/coral-leachate-heat</a></p>
 </div></div>
 </div>
@@ -480,16 +481,62 @@ window.Quarto = {
 
 
 <div class="quarto-listing quarto-listing-container-table" id="listing-listing">
-<table class="quarto-listing-table table caption-top">
+<table class="quarto-listing-table table">
 <thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">Date</th>
-<th data-quarto-table-cell-role="th">Title</th>
-<th data-quarto-table-cell-role="th">Categories</th>
-<th data-quarto-table-cell-role="th">Reading Time</th>
+<tr>
+
+<th>
+Date
+</th>
+
+<th>
+Title
+</th>
+
+<th>
+Categories
+</th>
+
+<th>
+Reading Time
+</th>
+
 </tr>
 </thead>
 <tbody class="list">
+
+<tr data-index="0" data-categories="cHJvdG9jb2xzJTJDcmVjb3Jkcw==" data-listing-date-sort="1720594800000" data-listing-file-modified-sort="1797440029826" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2273" data-listing-title-sort="HOBO logger calibrations" data-listing-filename-sort="hobo-calibrations.qmd">
+<td>
+<span class="listing-date">July 10, 2024</span>
+</td>
+<td>
+<a href="../projects/nubbins/hobo-calibrations/hobo-calibrations.html" class="title listing-title">HOBO logger calibrations</a>
+</td>
+<td>
+<span class="listing-categories">protocols, records</span>
+</td>
+<td>
+<span class="listing-reading-time">12 min</span>
+</td>
+
+</tr>
+
+<tr data-index="1" data-categories="Y29yYWw=" data-listing-date-sort="1720508400000" data-listing-file-modified-sort="1794264966038" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="82" data-listing-title-sort="Experiment Log" data-listing-filename-sort="log.qmd">
+<td>
+<span class="listing-date">July 9, 2024</span>
+</td>
+<td>
+<a href="../projects/nubbins/log.html" class="title listing-title">Experiment Log</a>
+</td>
+<td>
+<span class="listing-categories">coral</span>
+</td>
+<td>
+<span class="listing-reading-time">1 min</span>
+</td>
+
+</tr>
+
 </tbody>
 </table>
 <div class="listing-no-matching d-none">No matching items</div>

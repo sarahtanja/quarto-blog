@@ -39,6 +39,14 @@ if ('tiff' %in% rownames(installed.packages()) == 'FALSE') install.packages('tif
 ### Load libraries
 
 ```{r libraries}
+if(!requireNamespace("noaaoceans", quietly = TRUE)){install.packages("noaaoceans")}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("cowplot", quietly = TRUE)){install.packages("cowplot")}
+if(!requireNamespace("lubridate", quietly = TRUE)){install.packages("lubridate")}
+if(!requireNamespace("rnoaa", quietly = TRUE)){install.packages("rnoaa")}
+if(!requireNamespace("daymetr", quietly = TRUE)){install.packages("daymetr")}
+if(!requireNamespace("heatwaveR", quietly = TRUE)){install.packages("heatwaveR")}
+if(!requireNamespace("tiff", quietly = TRUE)){install.packages("tiff")}
 library(noaaoceans)
 library(tidyverse)
 library(cowplot)

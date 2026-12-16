@@ -55,6 +55,8 @@ if ("broom" %in% rownames(installed.packages()) == 'FALSE') install.packages('br
 ## Load libraries
 
 ```{r}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("broom", quietly = TRUE)){install.packages("broom")}
 library(tidyverse)
 library(broom) # for tidy()
 ```

@@ -30,7 +30,7 @@ if (!exists("pkgs", envir = .GlobalEnv)) {
     "kableExtra"
   )
   print(sapply(pkgs, function(pkg) {
-    if (!pkg %in% installed.packages()[, "Package"]) install.packages(pkg, dependencies = TRUE)
+    if (!requireNamespace(pkg, quietly = TRUE)) install.packages(pkg, dependencies = TRUE)
     library(pkg, character.only = TRUE)
     as.character(packageVersion(pkg)) # print package version
   }))

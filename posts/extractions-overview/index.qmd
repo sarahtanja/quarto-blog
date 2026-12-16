@@ -20,6 +20,9 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
 ```{r}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("ggplot2", quietly = TRUE)){install.packages("ggplot2")}
+if(!requireNamespace("readr", quietly = TRUE)){install.packages("readr")}
 library(tidyverse)
 library(ggplot2)
 library(readr)

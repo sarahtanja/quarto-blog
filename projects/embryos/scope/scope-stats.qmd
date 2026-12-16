@@ -134,6 +134,8 @@ For each sample (bundle-bundle cross), calculate the proportion of embryos at ea
 
 ```r
 # Load required packages
+if(!requireNamespace("DirichletReg", quietly = TRUE)){install.packages("DirichletReg")}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
 library(DirichletReg)
 library(tidyverse)
 
@@ -203,6 +205,8 @@ For each sample, calculate the proportion of embryos in each abnormality categor
 
 ```r
 # Load required packages
+if(!requireNamespace("DirichletReg", quietly = TRUE)){install.packages("DirichletReg")}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
 library(DirichletReg)
 library(tidyverse)
 

@@ -33,6 +33,10 @@ knitr::opts_chunk$set(
 #install.packages("formattable")
 #install.packages("tidyverse")
 
+if(!requireNamespace("data.table", quietly = TRUE)){install.packages("data.table")}
+if(!requireNamespace("dplyr", quietly = TRUE)){install.packages("dplyr")}
+if(!requireNamespace("formattable", quietly = TRUE)){install.packages("formattable")}
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
 library(data.table)
 library(dplyr)
 library(formattable)

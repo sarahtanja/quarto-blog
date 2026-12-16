@@ -44,10 +44,7 @@ knitr::opts_chunk$set(
 
 ```{r, eval=FALSE}
 if ("tidyverse" %in% rownames(installed.packages()) == 'FALSE') install.packages('tidyverse')
-if ("reshape2" %in% rownames(installed.packages()) == 'FALSE') install.packages('reshape2')
-if ("plotly" %in% rownames(installed.packages()) == 'FALSE') install.packages('plotly')
 if ("car" %in% rownames(installed.packages()) == 'FALSE') install.packages('car')
-if ("agricolae" %in% rownames(installed.packages()) == 'FALSE') install.packages('agricolae')
 if ("hms" %in% rownames(installed.packages()) == 'FALSE') install.packages('hms')
 ```
 
@@ -55,16 +52,10 @@ if ("hms" %in% rownames(installed.packages()) == 'FALSE') install.packages('hms'
 
 ```{r}
 if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
-if(!requireNamespace("reshape2", quietly = TRUE)){install.packages("reshape2")}
-if(!requireNamespace("plotly", quietly = TRUE)){install.packages("plotly")}
 if(!requireNamespace("car", quietly = TRUE)){install.packages("car")}
-if(!requireNamespace("agricolae", quietly = TRUE)){install.packages("agricolae")}
 if(!requireNamespace("hms", quietly = TRUE)){install.packages("hms")}
 library(tidyverse)
-library(reshape2)
-library(plotly)
 library(car) # for Levene's test 
-library(agricolae) # for post-hoc tests
 library(hms)
 ```
 

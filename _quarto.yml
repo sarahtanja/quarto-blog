@@ -62,7 +62,7 @@ format:
       toggle: true
     toc: true
     toc-title: "Contents <i class='bi bi-bookmark-heart'></i>"
-    toc-depth: 4
+    toc-depth: 3
     toc-expand: true
     toc-location: left
     number-sections: true

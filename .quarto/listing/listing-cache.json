@@ -38,7 +38,15 @@
       "projects/anemanemone.qmd",
       "projects/pthalates/coral-pae-temp.qmd",
       "projects/embryo/coral-embryo-leachate.qmd",
-      "projects/hershman/hershman.qmd"
+      "projects/hershman/hershman.qmd",
+      "projects/anemone/anemone.qmd",
+      "projects/EPA506mix/coral-pae-temp.qmd",
+      "projects/nubbins/coral-leachate-heat.qmd",
+      "projects/embryos/coral-embryo-leachate.qmd",
+      "projects/eelgrass.qmd",
+      "projects/embryos.qmd",
+      "projects/EPA506mix.qmd",
+      "projects/nubbins.qmd"
     ],
     "posts\\projects\\eelgrass\\eelgrass.qmd": [
       "eelgrass"
@@ -48,6 +56,40 @@
     ],
     "projects\\anemone\\anemone.qmd": [
       "anemone"
+    ],
+    "projects\\eelgrass\\eelgrass.qmd": [
+      "eelgrass"
+    ],
+    "projects\\embryos\\coral-embryo-leachate.qmd": [
+      "coral-embryo-leachate"
+    ],
+    "projects\\EPA506mix\\coral-pae-temp.qmd": [
+      "coral-pae-temp"
+    ],
+    "projects\\hershman\\hershman.qmd": [
+      "hershman"
+    ],
+    "projects\\nubbins\\coral-leachate-heat.qmd": [
+      "coral-leachate-heat"
+    ],
+    "projects\\anemone.qmd": [
+      "anemone"
+    ],
+    "projects\\eelgrass.qmd": [
+      "eelgrass"
+    ],
+    "projects\\embryos.qmd": [
+      "embryos"
+    ],
+    "projects\\EPA506mix.qmd": [
+      "EPA506mix"
+    ],
+    "projects\\hershman.qmd": [
+      "hershman"
+    ],
+    "projects\\nubbins.qmd": [
+      "coral-leachate-heat",
+      "nubbins"
     ]
   }
 }

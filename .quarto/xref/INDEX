@@ -448,5 +448,140 @@
   },
   "projects/hershman/background/background.qmd": {
     "background.html": "98669655"
+  },
+  "projects/anemone/single-stress/pilot-single-stress.qmd": {
+    "pilot-single-stress.html": "7edfd657"
+  },
+  "projects/anemone/tanks/tanks.qmd": {
+    "tanks.html": "8f0578ee"
+  },
+  "projects/eelgrass/eelgrass.qmd": {
+    "eelgrass.html": "becb1793"
+  },
+  "projects/embryos/coral-embryo-leachate.qmd": {
+    "coral-embryo-leachate.html": "2fedefb8"
+  },
+  "projects/embryos/molecular-lab/12aug2024-extraction/12aug2024-extraction.qmd": {
+    "12aug2024-extraction.html": "8f35e317"
+  },
+  "projects/embryos/molecular-lab/13aug2024-extraction/13aug2024-extraction.qmd": {
+    "13aug2024-extraction.html": "08a8eb5b"
+  },
+  "projects/embryos/molecular-lab/14aug2024-extraction/14aug2024-extraction.qmd": {
+    "14aug2024-extraction.html": "41a40412"
+  },
+  "projects/embryos/molecular-lab/15aug2024-extraction/15aug2024-extraction.qmd": {
+    "15aug2024-extraction.html": "0418e319"
+  },
+  "projects/embryos/molecular-lab/16aug2024-extraction/16aug2024-extraction.qmd": {
+    "16aug2024-extraction.html": "6e4b8178"
+  },
+  "projects/embryos/molecular-lab/19aug2024-extraction/19aug2024-extraction.qmd": {
+    "19aug2024-extraction.html": "e406a006"
+  },
+  "projects/embryos/molecular-lab/20aug2024-extraction/20aug2024-extraction.qmd": {
+    "20aug2024-extraction.html": "b6838f23"
+  },
+  "projects/embryos/molecular-lab/21aug2024-extraction/21aug2024-extraction.qmd": {
+    "21aug2024-extraction.html": "630e8639"
+  },
+  "projects/embryos/molecular-lab/23aug2024-extraction/23aug2024-extraction.qmd": {
+    "23aug2024-extraction.html": "c4e80dd2"
+  },
+  "projects/embryos/molecular-lab/26aug2024-extraction/26aug2024-extraction.qmd": {
+    "26aug2024-extraction.html": "b61334c2"
+  },
+  "projects/embryos/molecular-lab/embryo-extractions.qmd": {
+    "embryo-extractions.html": "871bc63e"
+  },
+  "projects/embryos/scope/annotate-scope-pics.qmd": {
+    "annotate-scope-pics.html": "b2922545"
+  },
+  "projects/embryos/scope/nikon-scope.qmd": {
+    "nikon-scope.html": "b83b3e37"
+  },
+  "projects/embryos/scope/ontogenetic-development/ontogenetic-development.qmd": {
+    "ontogenetic-development.html": "9f7765e7"
+  },
+  "projects/embryos/scope/scope-stats.qmd": {
+    "scope-stats.html": "2fe0c6b2"
+  },
+  "projects/embryos/transcriptomics/bioinformatics-pipeline/pipeline-overview.qmd": {
+    "pipeline-overview.html": "a41c3ce4"
+  },
+  "projects/embryos/transcriptomics/previous-research/previous-research.qmd": {
+    "previous-research.html": "0351aef1"
+  },
+  "projects/embryos/wet-lab/bench-incubation.qmd": {
+    "bench-incubation.html": "4fb1dd37"
+  },
+  "projects/embryos/wet-lab/collection-acclimation.qmd": {
+    "collection-acclimation.html": "95e40866"
+  },
+  "projects/embryos/wet-lab/spawn-night.qmd": {
+    "spawn-night.html": "a494f721"
+  },
+  "projects/EPA506mix/coral-pae-temp.qmd": {
+    "coral-pae-temp.html": "bed60ab4"
+  },
+  "projects/EPA506mix/dna-rna-extractions/dna-rna-coral-extractions.qmd": {
+    "dna-rna-coral-extractions.html": "76ba9455"
+  },
+  "projects/hershman/arcgit.qmd": {
+    "arcgit.html": "0c7d9b9f"
+  },
+  "projects/hershman/hershman.qmd": {
+    "hershman.html": "1ace160b"
+  },
+  "projects/hershman/spatial_sandbox/spatial_sandbox.qmd": {
+    "spatial_sandbox.html": "5bf83712"
+  },
+  "projects/nubbins/coral-leachate-heat.qmd": {
+    "coral-leachate-heat.html": "ce01e2b0"
+  },
+  "projects/nubbins/hobo-calibrations/hobo-calibrations.qmd": {
+    "hobo-calibrations.html": "b8402199"
+  },
+  "projects/nubbins/log.qmd": {
+    "log.html": "79008327"
+  },
+  "posts/how-to/exp-design.qmd": {
+    "exp-design.html": "1f3727cd"
+  },
+  "posts/shipping-rna-dna/ship-on-dry-ice.qmd": {
+    "ship-on-dry-ice.html": "70edf825"
+  },
+  "posts/hit-the-lit/world-phthalates/index.qmd": {
+    "index.html": "48219736"
+  },
+  "projects/anemone.qmd": {
+    "anemone.html": "b464edf3"
+  },
+  "posts/hit-the-lit/world-phthalates/world-paes.qmd": {
+    "world-paes.html": "4a86dfae"
+  },
+  "posts/how-to/ship-on-dry-ice.qmd": {
+    "ship-on-dry-ice.html": "d14fee8d"
+  },
+  "projects/embryos/transcriptomics/sftp-azenta/azenta-sftp.qmd": {
+    "azenta-sftp.html": "ae7b60c3"
+  },
+  "projects/EPA506mix/choose-16S-primers/16Sprimers.qmd": {
+    "16Sprimers.html": "782dd09d"
+  },
+  "projects/eelgrass.qmd": {
+    "eelgrass.html": "7c5b345f"
+  },
+  "projects/embryos.qmd": {
+    "embryos.html": "72c70e17"
+  },
+  "projects/EPA506mix.qmd": {
+    "EPA506mix.html": "b15ea5d3"
+  },
+  "projects/hershman.qmd": {
+    "hershman.html": "923dea33"
+  },
+  "projects/nubbins.qmd": {
+    "nubbins.html": "b8403a4d"
   }
 }

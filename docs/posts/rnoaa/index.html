@@ -389,7 +389,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div>
       <div class="quarto-title-meta-heading">Modified</div>
       <div class="quarto-title-meta-contents">
-        <p class="date-modified">October 8, 2026</p>
+        <p class="date-modified">December 16, 2026</p>
       </div>
     </div>
       
@@ -1119,74 +1119,82 @@ Done !</code></pre>
 <span id="cb41-41"><a href="#cb41-41" aria-hidden="true" tabindex="-1"></a><span class="fu">### Load libraries</span></span>
 <span id="cb41-42"><a href="#cb41-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb41-43"><a href="#cb41-43" aria-hidden="true" tabindex="-1"></a><span class="in">```{r libraries}</span></span>
-<span id="cb41-44"><a href="#cb41-44" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(noaaoceans)</span>
-<span id="cb41-45"><a href="#cb41-45" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb41-46"><a href="#cb41-46" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cowplot)</span>
-<span id="cb41-47"><a href="#cb41-47" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
-<span id="cb41-48"><a href="#cb41-48" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rnoaa)</span>
-<span id="cb41-49"><a href="#cb41-49" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(daymetr)</span>
-<span id="cb41-50"><a href="#cb41-50" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(heatwaveR)</span>
-<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tiff)</span>
-<span id="cb41-52"><a href="#cb41-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-53"><a href="#cb41-53" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_classic</span>())</span>
-<span id="cb41-54"><a href="#cb41-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-55"><a href="#cb41-55" aria-hidden="true" tabindex="-1"></a><span class="fu">### Load Data</span></span>
-<span id="cb41-56"><a href="#cb41-56" aria-hidden="true" tabindex="-1"></a>Import NOAA tide and weather station data</span>
-<span id="cb41-57"><a href="#cb41-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-60"><a href="#cb41-60" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-61"><a href="#cb41-61" aria-hidden="true" tabindex="-1"></a><span class="co"># NOAA Air temp data from Toke Point, Port Townsend #</span></span>
-<span id="cb41-62"><a href="#cb41-62" aria-hidden="true" tabindex="-1"></a>noaa.air.stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"9440910"</span>, <span class="st">"9444900"</span>)</span>
-<span id="cb41-63"><a href="#cb41-63" aria-hidden="true" tabindex="-1"></a>air.temp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
-<span id="cb41-64"><a href="#cb41-64" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> noaa.air.stations) {</span>
-<span id="cb41-65"><a href="#cb41-65" aria-hidden="true" tabindex="-1"></a>    query.df2 <span class="ot">&lt;-</span> <span class="fu">query_coops_data</span>(<span class="at">station_id =</span> i,</span>
-<span id="cb41-66"><a href="#cb41-66" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">start_date =</span> <span class="st">'20210624'</span>,</span>
-<span id="cb41-67"><a href="#cb41-67" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">end_date =</span> <span class="st">'20210701'</span>,</span>
-<span id="cb41-68"><a href="#cb41-68" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">data_product =</span> <span class="st">'air_temperature'</span>,</span>
-<span id="cb41-69"><a href="#cb41-69" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">units =</span> <span class="st">"metric"</span>, </span>
-<span id="cb41-70"><a href="#cb41-70" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">time_zone =</span> <span class="st">"lst_ldt"</span>,</span>
-<span id="cb41-71"><a href="#cb41-71" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">interval =</span> <span class="st">'h'</span>) </span>
-<span id="cb41-72"><a href="#cb41-72" aria-hidden="true" tabindex="-1"></a>    air.temp <span class="ot">&lt;-</span> air.temp <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>(., query.df2)</span>
-<span id="cb41-73"><a href="#cb41-73" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb41-74"><a href="#cb41-74" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-75"><a href="#cb41-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-78"><a href="#cb41-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-79"><a href="#cb41-79" aria-hidden="true" tabindex="-1"></a><span class="do">## Water Levels ##</span></span>
-<span id="cb41-80"><a href="#cb41-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-81"><a href="#cb41-81" aria-hidden="true" tabindex="-1"></a><span class="co"># NOAA Water levels from Toke Point, Port Townsend, Neah Bay, and Budd Inlet #</span></span>
-<span id="cb41-82"><a href="#cb41-82" aria-hidden="true" tabindex="-1"></a>noaa.tide.stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"9440910"</span>, <span class="st">"9444900"</span>, <span class="st">"9443090"</span>, <span class="st">"9446807"</span>)</span>
-<span id="cb41-83"><a href="#cb41-83" aria-hidden="true" tabindex="-1"></a>water.level <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
-<span id="cb41-84"><a href="#cb41-84" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> noaa.tide.stations) {</span>
-<span id="cb41-85"><a href="#cb41-85" aria-hidden="true" tabindex="-1"></a>    query.df3 <span class="ot">&lt;-</span> <span class="fu">query_coops_data</span>(<span class="at">station_id =</span> i,</span>
-<span id="cb41-86"><a href="#cb41-86" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">start_date =</span> <span class="st">'20210624'</span>,</span>
-<span id="cb41-87"><a href="#cb41-87" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">end_date =</span> <span class="st">'20210701'</span>,</span>
-<span id="cb41-88"><a href="#cb41-88" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">data_product =</span> <span class="st">'predictions'</span>,</span>
-<span id="cb41-89"><a href="#cb41-89" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">units =</span> <span class="st">"metric"</span>,</span>
-<span id="cb41-90"><a href="#cb41-90" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">datum =</span> <span class="st">"MLLW"</span>,</span>
-<span id="cb41-91"><a href="#cb41-91" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">interval =</span> <span class="st">"h"</span>,</span>
-<span id="cb41-92"><a href="#cb41-92" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">time_zone =</span> <span class="st">"lst_ldt"</span>) </span>
-<span id="cb41-93"><a href="#cb41-93" aria-hidden="true" tabindex="-1"></a>    water.level <span class="ot">&lt;-</span> water.level <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>(., query.df3)</span>
-<span id="cb41-94"><a href="#cb41-94" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb41-95"><a href="#cb41-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-96"><a href="#cb41-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-97"><a href="#cb41-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### Load Gridded climate data</span></span>
-<span id="cb41-98"><a href="#cb41-98" aria-hidden="true" tabindex="-1"></a>Pull from Daymet 2 X 2 degree surface grid. https://daymet.ornl.gov/getdata</span>
-<span id="cb41-99"><a href="#cb41-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-100"><a href="#cb41-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r gridded}</span></span>
-<span id="cb41-101"><a href="#cb41-101" aria-hidden="true" tabindex="-1"></a><span class="do">## Olympia ##</span></span>
-<span id="cb41-102"><a href="#cb41-102" aria-hidden="true" tabindex="-1"></a>oly.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"olympia"</span>, <span class="at">lat =</span> <span class="fl">47.064316</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">122.910577</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-103"><a href="#cb41-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-104"><a href="#cb41-104" aria-hidden="true" tabindex="-1"></a><span class="do">## Port Townsend + Vancouver BC ##</span></span>
-<span id="cb41-105"><a href="#cb41-105" aria-hidden="true" tabindex="-1"></a>ptv.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"port_townsend"</span>, <span class="at">lat =</span> <span class="fl">48.1172</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">122.789</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-106"><a href="#cb41-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-107"><a href="#cb41-107" aria-hidden="true" tabindex="-1"></a><span class="do">## Neah Bay ##</span></span>
-<span id="cb41-108"><a href="#cb41-108" aria-hidden="true" tabindex="-1"></a>nhb.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"neah_bay"</span>, <span class="at">lat =</span> <span class="fl">48.377</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">124.6897</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-109"><a href="#cb41-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-110"><a href="#cb41-110" aria-hidden="true" tabindex="-1"></a><span class="do">## Toke Point ##</span></span>
-<span id="cb41-111"><a href="#cb41-111" aria-hidden="true" tabindex="-1"></a>tkp.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"toke_point"</span>, <span class="at">lat =</span> <span class="fl">46.7499</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">124.025</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-112"><a href="#cb41-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-113"><a href="#cb41-113" aria-hidden="true" tabindex="-1"></a><span class="do">## Calvert Island ##</span></span>
-<span id="cb41-114"><a href="#cb41-114" aria-hidden="true" tabindex="-1"></a>cvi.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"calvert_island"</span>, <span class="at">lat =</span> <span class="fl">51.6271</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">127.645</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-115"><a href="#cb41-115" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb41-44"><a href="#cb41-44" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"noaaoceans"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"noaaoceans"</span>)}</span>
+<span id="cb41-45"><a href="#cb41-45" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"tidyverse"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)}</span>
+<span id="cb41-46"><a href="#cb41-46" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"cowplot"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"cowplot"</span>)}</span>
+<span id="cb41-47"><a href="#cb41-47" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"lubridate"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"lubridate"</span>)}</span>
+<span id="cb41-48"><a href="#cb41-48" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"rnoaa"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"rnoaa"</span>)}</span>
+<span id="cb41-49"><a href="#cb41-49" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"daymetr"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"daymetr"</span>)}</span>
+<span id="cb41-50"><a href="#cb41-50" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"heatwaveR"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"heatwaveR"</span>)}</span>
+<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"tiff"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)){<span class="fu">install.packages</span>(<span class="st">"tiff"</span>)}</span>
+<span id="cb41-52"><a href="#cb41-52" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(noaaoceans)</span>
+<span id="cb41-53"><a href="#cb41-53" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb41-54"><a href="#cb41-54" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cowplot)</span>
+<span id="cb41-55"><a href="#cb41-55" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb41-56"><a href="#cb41-56" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rnoaa)</span>
+<span id="cb41-57"><a href="#cb41-57" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(daymetr)</span>
+<span id="cb41-58"><a href="#cb41-58" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(heatwaveR)</span>
+<span id="cb41-59"><a href="#cb41-59" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tiff)</span>
+<span id="cb41-60"><a href="#cb41-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-61"><a href="#cb41-61" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_classic</span>())</span>
+<span id="cb41-62"><a href="#cb41-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb41-63"><a href="#cb41-63" aria-hidden="true" tabindex="-1"></a><span class="fu">### Load Data</span></span>
+<span id="cb41-64"><a href="#cb41-64" aria-hidden="true" tabindex="-1"></a>Import NOAA tide and weather station data</span>
+<span id="cb41-65"><a href="#cb41-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-68"><a href="#cb41-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb41-69"><a href="#cb41-69" aria-hidden="true" tabindex="-1"></a><span class="co"># NOAA Air temp data from Toke Point, Port Townsend #</span></span>
+<span id="cb41-70"><a href="#cb41-70" aria-hidden="true" tabindex="-1"></a>noaa.air.stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"9440910"</span>, <span class="st">"9444900"</span>)</span>
+<span id="cb41-71"><a href="#cb41-71" aria-hidden="true" tabindex="-1"></a>air.temp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb41-72"><a href="#cb41-72" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> noaa.air.stations) {</span>
+<span id="cb41-73"><a href="#cb41-73" aria-hidden="true" tabindex="-1"></a>    query.df2 <span class="ot">&lt;-</span> <span class="fu">query_coops_data</span>(<span class="at">station_id =</span> i,</span>
+<span id="cb41-74"><a href="#cb41-74" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">start_date =</span> <span class="st">'20210624'</span>,</span>
+<span id="cb41-75"><a href="#cb41-75" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">end_date =</span> <span class="st">'20210701'</span>,</span>
+<span id="cb41-76"><a href="#cb41-76" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">data_product =</span> <span class="st">'air_temperature'</span>,</span>
+<span id="cb41-77"><a href="#cb41-77" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">units =</span> <span class="st">"metric"</span>, </span>
+<span id="cb41-78"><a href="#cb41-78" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">time_zone =</span> <span class="st">"lst_ldt"</span>,</span>
+<span id="cb41-79"><a href="#cb41-79" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">interval =</span> <span class="st">'h'</span>) </span>
+<span id="cb41-80"><a href="#cb41-80" aria-hidden="true" tabindex="-1"></a>    air.temp <span class="ot">&lt;-</span> air.temp <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>(., query.df2)</span>
+<span id="cb41-81"><a href="#cb41-81" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-82"><a href="#cb41-82" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb41-83"><a href="#cb41-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-86"><a href="#cb41-86" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb41-87"><a href="#cb41-87" aria-hidden="true" tabindex="-1"></a><span class="do">## Water Levels ##</span></span>
+<span id="cb41-88"><a href="#cb41-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-89"><a href="#cb41-89" aria-hidden="true" tabindex="-1"></a><span class="co"># NOAA Water levels from Toke Point, Port Townsend, Neah Bay, and Budd Inlet #</span></span>
+<span id="cb41-90"><a href="#cb41-90" aria-hidden="true" tabindex="-1"></a>noaa.tide.stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"9440910"</span>, <span class="st">"9444900"</span>, <span class="st">"9443090"</span>, <span class="st">"9446807"</span>)</span>
+<span id="cb41-91"><a href="#cb41-91" aria-hidden="true" tabindex="-1"></a>water.level <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb41-92"><a href="#cb41-92" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> noaa.tide.stations) {</span>
+<span id="cb41-93"><a href="#cb41-93" aria-hidden="true" tabindex="-1"></a>    query.df3 <span class="ot">&lt;-</span> <span class="fu">query_coops_data</span>(<span class="at">station_id =</span> i,</span>
+<span id="cb41-94"><a href="#cb41-94" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">start_date =</span> <span class="st">'20210624'</span>,</span>
+<span id="cb41-95"><a href="#cb41-95" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">end_date =</span> <span class="st">'20210701'</span>,</span>
+<span id="cb41-96"><a href="#cb41-96" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">data_product =</span> <span class="st">'predictions'</span>,</span>
+<span id="cb41-97"><a href="#cb41-97" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">units =</span> <span class="st">"metric"</span>,</span>
+<span id="cb41-98"><a href="#cb41-98" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">datum =</span> <span class="st">"MLLW"</span>,</span>
+<span id="cb41-99"><a href="#cb41-99" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">interval =</span> <span class="st">"h"</span>,</span>
+<span id="cb41-100"><a href="#cb41-100" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">time_zone =</span> <span class="st">"lst_ldt"</span>) </span>
+<span id="cb41-101"><a href="#cb41-101" aria-hidden="true" tabindex="-1"></a>    water.level <span class="ot">&lt;-</span> water.level <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>(., query.df3)</span>
+<span id="cb41-102"><a href="#cb41-102" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-103"><a href="#cb41-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb41-104"><a href="#cb41-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-105"><a href="#cb41-105" aria-hidden="true" tabindex="-1"></a><span class="fu">### Load Gridded climate data</span></span>
+<span id="cb41-106"><a href="#cb41-106" aria-hidden="true" tabindex="-1"></a>Pull from Daymet 2 X 2 degree surface grid. https://daymet.ornl.gov/getdata</span>
+<span id="cb41-107"><a href="#cb41-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-108"><a href="#cb41-108" aria-hidden="true" tabindex="-1"></a><span class="in">```{r gridded}</span></span>
+<span id="cb41-109"><a href="#cb41-109" aria-hidden="true" tabindex="-1"></a><span class="do">## Olympia ##</span></span>
+<span id="cb41-110"><a href="#cb41-110" aria-hidden="true" tabindex="-1"></a>oly.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"olympia"</span>, <span class="at">lat =</span> <span class="fl">47.064316</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">122.910577</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-111"><a href="#cb41-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-112"><a href="#cb41-112" aria-hidden="true" tabindex="-1"></a><span class="do">## Port Townsend + Vancouver BC ##</span></span>
+<span id="cb41-113"><a href="#cb41-113" aria-hidden="true" tabindex="-1"></a>ptv.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"port_townsend"</span>, <span class="at">lat =</span> <span class="fl">48.1172</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">122.789</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-114"><a href="#cb41-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-115"><a href="#cb41-115" aria-hidden="true" tabindex="-1"></a><span class="do">## Neah Bay ##</span></span>
+<span id="cb41-116"><a href="#cb41-116" aria-hidden="true" tabindex="-1"></a>nhb.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"neah_bay"</span>, <span class="at">lat =</span> <span class="fl">48.377</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">124.6897</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-117"><a href="#cb41-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-118"><a href="#cb41-118" aria-hidden="true" tabindex="-1"></a><span class="do">## Toke Point ##</span></span>
+<span id="cb41-119"><a href="#cb41-119" aria-hidden="true" tabindex="-1"></a>tkp.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"toke_point"</span>, <span class="at">lat =</span> <span class="fl">46.7499</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">124.025</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-120"><a href="#cb41-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-121"><a href="#cb41-121" aria-hidden="true" tabindex="-1"></a><span class="do">## Calvert Island ##</span></span>
+<span id="cb41-122"><a href="#cb41-122" aria-hidden="true" tabindex="-1"></a>cvi.grid <span class="ot">&lt;-</span> <span class="fu">download_daymet</span>(<span class="at">site =</span> <span class="st">"calvert_island"</span>, <span class="at">lat =</span> <span class="fl">51.6271</span>, <span class="at">lon =</span> <span class="sc">-</span><span class="fl">127.645</span>, <span class="at">start =</span> <span class="dv">1991</span>, <span class="at">end =</span> <span class="dv">2020</span>, <span class="at">internal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-123"><a href="#cb41-123" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/projects.html</loc>
-    <lastmod>2026-10-22T23:09:22.392Z</lastmod>
+    <lastmod>2026-12-16T18:51:20.138Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/world-phthalates/index.html</loc>
@@ -34,11 +34,11 @@
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/rna-woes/index.html</loc>
-    <lastmod>2023-10-10T19:49:19.746Z</lastmod>
+    <lastmod>2026-12-16T16:53:49.816Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/puget-sound-mps/puget-sound-mps.html</loc>
-    <lastmod>2024-05-03T18:44:08.313Z</lastmod>
+    <lastmod>2026-12-16T16:53:49.815Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/projects/hershman.html</loc>
@@ -138,11 +138,11 @@
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/daily-log/daily-log.html</loc>
-    <lastmod>2025-05-06T07:12:58.080Z</lastmod>
+    <lastmod>2026-12-16T16:53:49.811Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/choosing-16S-primers/index.html</loc>
-    <lastmod>2023-08-11T23:28:01.202Z</lastmod>
+    <lastmod>2026-12-16T17:47:27.430Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/index.html</loc>
@@ -166,7 +166,7 @@
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/extractions-overview/index.html</loc>
-    <lastmod>2024-09-09T18:38:24.316Z</lastmod>
+    <lastmod>2026-12-16T16:53:49.811Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/ncbi-sra-submission/ncbi-sra-submission-16S.html</loc>
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/rnoaa/index.html</loc>
-    <lastmod>2024-02-27T21:00:54.559Z</lastmod>
+    <lastmod>2026-12-16T16:53:49.816Z</lastmod>
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/posts/thesis/committee-1/index.html</loc>
@@ -302,6 +302,222 @@
   </url>
   <url>
     <loc>https://sarahtanja.github.io/quarto-blog/projects/hershman/background/background.html</loc>
-    <lastmod>2026-11-09T20:29:00.108Z</lastmod>
+    <lastmod>2026-11-09T22:56:05.359Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/nubbins/log.html</loc>
+    <lastmod>2026-11-09T22:56:06.038Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/nubbins/coral-leachate-heat.html</loc>
+    <lastmod>2026-11-09T22:56:06.022Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/hershman/hershman.html</loc>
+    <lastmod>2026-12-16T16:51:06.336Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/hershman/arcgit.html</loc>
+    <lastmod>2026-11-09T22:56:05.351Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/EPA506mix/coral-pae-temp.html</loc>
+    <lastmod>2026-11-09T22:56:01.929Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/wet-lab/collection-acclimation.html</loc>
+    <lastmod>2026-12-16T16:53:49.824Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/transcriptomics/previous-research/previous-research.html</loc>
+    <lastmod>2026-11-09T22:56:05.171Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/scope/scope-stats.html</loc>
+    <lastmod>2026-12-16T16:53:49.822Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/scope/nikon-scope.html</loc>
+    <lastmod>2026-11-09T22:56:05.082Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/embryo-extractions.html</loc>
+    <lastmod>2026-11-09T22:56:04.334Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/23aug2024-extraction/23aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.317Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/20aug2024-extraction/20aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.285Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/16aug2024-extraction/16aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.260Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/14aug2024-extraction/14aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.237Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/12aug2024-extraction/12aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.177Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/eelgrass/eelgrass.html</loc>
+    <lastmod>2026-12-16T18:07:27.427Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/single-stress/pilot-single-stress.html</loc>
+    <lastmod>2026-12-16T16:53:49.821Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/plan/experiment-schedule.html</loc>
+    <lastmod>2026-11-09T22:56:03.836Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/leachate-protocol/leachate-protocol.html</loc>
+    <lastmod>2026-11-09T22:56:03.809Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/field-collection/30MAR24-alki.html</loc>
+    <lastmod>2026-12-16T16:53:49.819Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/chlorophyll/chlorophyll.html</loc>
+    <lastmod>2026-11-09T22:56:02.120Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/anemone.html</loc>
+    <lastmod>2026-12-16T17:33:16.569Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/about-anemones/about-anemone.html</loc>
+    <lastmod>2026-11-09T22:56:02.017Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/field-collection/18MAR24-owens-beach.html</loc>
+    <lastmod>2026-12-16T16:53:49.818Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/heat-stress/heat-wave.html</loc>
+    <lastmod>2026-12-16T16:53:49.820Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/making-chambers/making-chambers.html</loc>
+    <lastmod>2026-11-09T22:56:03.809Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/photosynth-pam/photosynth-pam.html</loc>
+    <lastmod>2026-12-16T16:53:49.821Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/plan/project-planning.html</loc>
+    <lastmod>2026-11-09T22:56:03.837Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone/tanks/tanks.html</loc>
+    <lastmod>2026-11-09T22:56:04.085Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/coral-embryo-leachate.html</loc>
+    <lastmod>2026-11-09T22:56:04.175Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/13aug2024-extraction/13aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.198Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/15aug2024-extraction/15aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.246Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/19aug2024-extraction/19aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.274Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/21aug2024-extraction/21aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.286Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/molecular-lab/26aug2024-extraction/26aug2024-extraction.html</loc>
+    <lastmod>2026-11-09T22:56:04.333Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/scope/annotate-scope-pics.html</loc>
+    <lastmod>2026-11-09T22:56:04.976Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/scope/ontogenetic-development/ontogenetic-development.html</loc>
+    <lastmod>2026-11-09T22:56:05.087Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/transcriptomics/bioinformatics-pipeline/pipeline-overview.html</loc>
+    <lastmod>2026-11-09T22:56:05.170Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/wet-lab/bench-incubation.html</loc>
+    <lastmod>2026-12-16T16:53:49.823Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/wet-lab/spawn-night.html</loc>
+    <lastmod>2026-11-09T22:56:05.346Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/EPA506mix/dna-rna-extractions/dna-rna-coral-extractions.html</loc>
+    <lastmod>2026-11-09T22:56:01.999Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/hershman/spatial_sandbox/spatial_sandbox.html</loc>
+    <lastmod>2026-12-16T16:53:49.825Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/nubbins/hobo-calibrations/hobo-calibrations.html</loc>
+    <lastmod>2026-12-16T16:53:49.826Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/posts/shipping-rna-dna/index.html</loc>
+    <lastmod>2026-12-16T17:45:27.692Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/posts/how-to/exp-design.html</loc>
+    <lastmod>2026-12-16T17:44:03.583Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/anemone.html</loc>
+    <lastmod>2026-12-16T18:08:22.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/EPA506mix/choose-16S-primers/16Sprimers.html</loc>
+    <lastmod>2026-12-16T17:47:27.430Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/posts/hit-the-lit/world-phthalates/world-paes.html</loc>
+    <lastmod>2026-12-16T18:04:00.689Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos/transcriptomics/sftp-azenta/azenta-sftp.html</loc>
+    <lastmod>2024-10-09T19:48:27.710Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/eelgrass.html</loc>
+    <lastmod>2026-12-16T18:11:03.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/embryos.html</loc>
+    <lastmod>2026-12-16T18:22:00.450Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/EPA506mix.html</loc>
+    <lastmod>2026-12-16T18:24:54.631Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/hershman.html</loc>
+    <lastmod>2026-12-16T18:51:45.694Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sarahtanja.github.io/quarto-blog/projects/nubbins.html</loc>
+    <lastmod>2026-12-16T18:29:29.284Z</lastmod>
   </url>
 </urlset>

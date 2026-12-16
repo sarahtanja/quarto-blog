@@ -4,12 +4,13 @@ page-layout: full
 title-block-banner: true
 listing: 
   contents: 
-    - projects/anemone/anemone.qmd
-    - projects/EPA506mix/coral-pae-temp.qmd
-    - projects/nubbins/coral-leachate-heat.qmd
-    - projects/embryos/coral-embryo-leachate.qmd
-    - projects/hershman/hershman.qmd
-    - projects/eelgrass/eelgrass.qmd
+    - projects/anemone.qmd
+    - projects/eelgrass.qmd
+    - projects/embryos.qmd
+    - projects/EPA506mix.qmd
+    - projects/nubbins.qmd
+    - projects/hershman.qmd
+
   sort: 'false'
   type: grid
   grid-item-align: center

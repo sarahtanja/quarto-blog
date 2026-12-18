@@ -55,11 +55,11 @@ An example template for a `.gitignore` while working with large bioinformatics f
 
 We can use built-in hooks to automatically ignore files larger than 100 MB (no matter the directory or file name!). Here are the steps to follow:
 
--   Create a new text file in the `.git/hooks/` directory of your repository called `pre-commit`
+- Create a new text file in the `.git/hooks/` directory of your repository called `pre-commit`
 
--   Select the `More` tab with the gear icon under the RStudio Files navigator bar and select `show hidden files` to see the `.git` folder.
+- Select the `More` tab with the gear icon under the RStudio Files navigator bar and select `show hidden files` to see the `.git` folder.
 
--   Add the following text to the `.git/hooks/pre-commit` file:
+- Add the following text to the `.git/hooks/pre-commit` file:
 
 ```         
 #!/bin/sh
@@ -152,35 +152,48 @@ If you've made lots of changes along with the large file commit that you don't w
 
 4.  Add large file to `.gitignore` , and run `git add .gitignore`
 
-# Burn it down with `git reset –hard`
+# Burn it down with `git reset`
+
+Ok, so you maybe made a ton of large changes on one computer, and a few changes that your more recent changes modified or discarded, and you don't want to deal with the inevitable messy merge conflicts. This is probably not best practice, but if you want to discard your local changes and match your repo with the remote here's what you do.
 
 ::: callout-warning
 ⚠️**warning this will overwrite any changes you made after your last successful push**⚠️
+
+This assumes you're currently on the `main` branch. If you're working on another branch, replace `main` with the corresponding remote branch name.
 :::
 
-> If you still want to continue, you can un-comment the code and follow this instruction:
->
-> 1.  Update all `origin/<branch>` refs to latest:
->
-> ```{r, engine='bash'}
-> #git fetch --all
-> ```
->
-> 2.  Backup your current branch (e.g. `master`):
->
-> ```{r, engine='bash'}
-> #git branch backup-branch
-> ```
->
-> 3.  Jump to the latest commit on `origin/master` :
->
-> ```{r, engine='bash'}
-> #git reset --hard origin/main
-> ```
+If you still want to continue, you can un-comment the code and follow this instruction:
 
-5.  Merge conflict
+1.  Check what files will be overwritten
 
-In order to checkout the remote file (this writes over your local changes)
+```{r, engine='bash'}
+#git clean -nd
+```
+
+2.  Update all `origin/<branch>` refs to latest:
+
+```{r, engine='bash'}
+#git fetch origin
+```
+
+3.  Jump to the latest commit on `origin/main` :
+
+```{r, engine='bash'}
+#git reset --hard origin/main
+```
+
+4.  Remove untracked files `f` and directories `d`
+
+```{r, engine='bash'}
+#git clean -fd
+```
+
+# Overwrite one conflicting file using `git checkout` during a merge
+
+`git checkout --theirs` overwrites your local file with the remote file version. It helps resolve conflicts in a single file, while preserving the rest of your local work.
+
+In order to checkout the remote file (this writes over your local changes):
+
 ```{r, engine='bash'}
 #git checkout --theirs path/to/file
 #git add path/to/file

@@ -3,7 +3,7 @@ title: "Puget Sound Microplastics"
 date: '04/15/2024'
 categories: [learning journey, microplastics, hit the lit]
 draft: false
-bibliography: puget-sound-mps.bib
+bibliography: psi-microplastics.bib
 ---
 
 ```{r}
@@ -35,7 +35,7 @@ library(readxl)
 ::: {.callout-important icon="false"}
 ## Learning Objective
 
-What are the commonly measured concentrations of microplastics in Puget Sound, Washington? This goal of this objective is to understand the environmentally relevant range of this type of pollutant.
+What are the commonly measured concentrations of microplastics in Puget Sound, Washington? The goal is to understand the environmentally relevant range of this type of pollutant, how it is measured, who measures it, and how the environmental observations compare to the controlled ecotox exposure assays that report on the biological impacts to marine life.
 :::
 
 > "Simply stated, we do not currently know levels of microplastics in the ocean (water, sediments, organisms), the spatial and temporal distribution of microplastics, the sources of these materials (either in absolute or relative terms), or the direct or indirect impacts microplastics may be having on marine life. From a basic understanding of the processes degrading plastic in the environment, it is likely that marine microplastics will persist in the ocean for very long times, and that levels of microplastics are likely accumulating world-wide ([Thompson et al., 2004](https://doi.org/10.1126/science.1094559))." - [Center for Urban Waters, Sources and Distribution of Marine Microplastics](https://www.tacoma.uw.edu/cuw/sources-and-distribution-marine-microplastics)
@@ -62,11 +62,13 @@ In this tibble, I will try to add in as many individual observations as I can fi
 
 Seawater
 
-- Microparticles per liter (mp/L).
+- Microparticles (counts) per liter (mp/L)
+- Micrograms (mass) per liter (mg/L)
 
 Sediment
 
 - Microparticles per kilogram (mp/kg)
+- 
 
 # Who monitors marine microplastics in Puget Sound and the Salish Sea, and what are they finding?
 
@@ -147,6 +149,10 @@ ggplot(ps_mps, aes(x=mp, y=matrix, color=type)) +
   theme_classic()
 ```
 
+## Harris et al., 2023 \| *Microparticles in marine mussels at regional and localized scales across the Salish Sea, Washington*
+
+> Microparticles (MP; particles \< 5 mm) are ubiquitous in marine environments. Understanding MP concentrations at different spatial scales in the Salish Sea, Washington, USA, can provide insight into how ecologically and economically important species may be affected. We collected mussels across the Salish Sea at regional and localized scales, chemically processed tissue to assess MP contamination, and used visual and chemical analyses for particle identification. Throughout the Salish Sea, mussel MP concentrations averaged 0.75 ± 0.09 MP g 1 wet tissue. At a regional scale, we identified slight differences in concentrations and morphotypes of MP while at a localized scale these metrics were not significant and did not differ from controls. In a subset of particles, 20 % were identified as synthetic materials, which include polyethylene terephthalate (PET), polypropylene (PP), polystyrene (PS), and nylon. Differences in MP sources, heterogeneous transport of MP, and distinct shellfish feeding mechanisms may contribute to plastic contamination patterns in the Salish Sea. - Abstract,
+
 ### Puget Sound Ecosystem Monitoring Program (PSEMP)
 
 [2022 Toxics Monitoring Synthesis](https://www.eopugetsound.org/sites/default/files/features/resources/PSEMP_2022ToxicsMonitoringSynthesis_FINAL1.1.pdf)
@@ -196,12 +202,6 @@ eshomarzadon <- tibble(
 mean(microplastic_pieces)
 median(microplastic_pieces)
 sd(microplastic_pieces)
-```
-
-```{r}
-#|label: beeswarm
-ggplot(eshomarzadon, aes(x = microplastic_pieces, y = "")) +
-  
 ```
 
 - followed NOAA Marine Debris Program lab manual methods
@@ -257,4 +257,6 @@ Oceanography senior thesis archive, microplastics search: <https://digital.lib.w
 
 # Who studies marine microplastic impacts to marine life in the Puget Sound and Salish Sea, and what are they finding?
 
-## Harris UW Thesis 2020
+## Harris et al., 2020 \| *Impacts of microplastic vs. natural abiotic particles on the clearance rate of a marine mussel*
+
+## Harris et al., 2021 \| *Microplastic changes the sinking and resuspension rates of marine mussel biodeposits*

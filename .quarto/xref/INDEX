@@ -583,5 +583,8 @@
   },
   "projects/nubbins.qmd": {
     "nubbins.html": "b8403a4d"
+  },
+  "posts/hit-the-lit/puget-sound-mps/puget-sound-mps.qmd": {
+    "puget-sound-mps.html": "8fcf41a6"
   }
 }

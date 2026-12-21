@@ -6,7 +6,14 @@
       "!posts/projects/coral-embryo-leachate.qmd",
       "!posts/projects/coral-leachate-heat.qmd",
       "!posts/projects/coral-pae-temp.qmd",
-      "!posts/projects/hershman.qmd"
+      "!posts/projects/hershman.qmd",
+      "projects/**/*.qmd",
+      "!projects/anemone.qmd",
+      "!projects/eelgrass.qmd",
+      "!projects/embryos.qmd",
+      "!projects/EPA506mix.qmd",
+      "!projects/nubbins.qmd",
+      "!projects/hershman.qmd"
     ],
     "projects\\anemone.qmd": [
       "anemone"

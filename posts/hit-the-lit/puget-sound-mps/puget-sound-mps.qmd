@@ -1,0 +1,260 @@
+---
+title: "Puget Sound Microplastics"
+date: '04/15/2024'
+categories: [learning journey, microplastics, hit the lit]
+draft: false
+bibliography: puget-sound-mps.bib
+---
+
+```{r}
+#| label: setup
+#| echo: false
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+```{r}
+#| label: libraries
+#| echo: false
+if(!requireNamespace("tidyverse", quietly = TRUE)){install.packages("tidyverse")}
+if(!requireNamespace("hrbrthemes", quietly = TRUE)){install.packages("hrbrthemes")}
+if(!requireNamespace("viridis", quietly = TRUE)){install.packages("viridis")}
+if(!requireNamespace("ggbeeswarm", quietly = TRUE)){install.packages("ggbeeswarm")}
+if(!requireNamespace("readxl", quietly = TRUE)){install.packages("readxl")}
+
+library(tidyverse)
+library(hrbrthemes)
+library(viridis)
+library(ggbeeswarm)
+library(readxl)
+```
+
+::: {.callout-important icon="false"}
+## Learning Objective
+
+What are the commonly measured concentrations of microplastics in Puget Sound, Washington? This goal of this objective is to understand the environmentally relevant range of this type of pollutant.
+:::
+
+> "Simply stated, we do not currently know levels of microplastics in the ocean (water, sediments, organisms), the spatial and temporal distribution of microplastics, the sources of these materials (either in absolute or relative terms), or the direct or indirect impacts microplastics may be having on marine life. From a basic understanding of the processes degrading plastic in the environment, it is likely that marine microplastics will persist in the ocean for very long times, and that levels of microplastics are likely accumulating world-wide ([Thompson et al., 2004](https://doi.org/10.1126/science.1094559))." - [Center for Urban Waters, Sources and Distribution of Marine Microplastics](https://www.tacoma.uw.edu/cuw/sources-and-distribution-marine-microplastics)
+
+Here we will create an empty tibble that we can add observations to iteratively from the primary literature as we find more and more sources.
+
+```{r}
+#|label: empty-tibble
+ps_mps <- tibble(
+  source = character(),
+  sample_year   = integer(),
+  sample_date   = as.Date(character()),
+  matrix = character(),
+  mp     = double(),
+  unit   = character(),
+  type   = character(),
+  loc    = character(),
+  lat = double(),
+  lon = double()
+)
+```
+
+In this tibble, I will try to add in as many individual observations as I can find. However, many sources don't provide underlying data, and in that case I'll glean what I can from the text, which may be averages. I'll include notes about the data from each source that I find. Another issue I foresee is different units of measuring observations. Commonly used units of measure in microplastic studies differ by matrix, and are:
+
+Seawater
+
+- Microparticles per liter (mp/L).
+
+Sediment
+
+- Microparticles per kilogram (mp/kg)
+
+# Who monitors marine microplastics in Puget Sound and the Salish Sea, and what are they finding?
+
+## Seattle Aquarium
+
+[Seattle Aquarium,](https://www.seattleaquarium.org/conservation/research/plastics-marine-debris/) Seattle, Washington engages in long-term monitoring of plastics and marine debris collected from their seawater intake pump and off the side of the pier where they are located.
+
+### Harris et al., 2021
+
+They published their data from 2019-2020 in [@harris2022], where they indicate they found **between 0.0 and 0.64 particles per liter of seawater** sampled.
+
+> Only microparticles 330 to 5000 μm (length; Masura et al., 2015) were categorized and measured due to the resolution of the microscope and camera. - @harris2022, p. 919
+
+- Data from years 2019-2020, collected every 2 weeks
+
+- 100L of seawater collected from 9m depth at Seattle Aquarium intake pump in downtown Seattle
+
+- Seawater matrix
+
+- Size class range identified: 330 μm to 5000 μm
+
+- Fibers most common
+
+- oil extraction protocol used to separate microparticles
+
+- lat/lon: 47°36'26.6"N, 122°20'38.3"W
+
+> To capture anthropogenic microparticles, 100 L of seawater was siphoned from the pumps and passed through either a 10 inch diameter (January 2019–December 2019) or a 3 inch diameter (January 2020–December 2020) covered 63 ‐μm mesh, stainless steel sieve (Desforges et al., 2014; Crichton et al., 2017). - pg 3
+
+> We collected 18 samples in 2019, 21 samples in 2020, and 27 ambient blank filters (15 ambient clean room and 12 ambient laminar ‐flow hood). Microparticles ranging from 0.00 to 0.64 microparticles L− 1 were found in all but one (collected on 21 May 2020) water samples collected. Micro- particles were not present in 48% of ambient blank filters, and those with microparticles ranged from 1 to 12 particles. Quantities of microparticles found on the two ambient blank location filters (clean room and laminar ‐flow hood) did not differ (p = 0.47; t test) - pg 7
+
+```{r}
+18+21
+```
+
+> Synthetic microparticles, definitively microplastic, accounted for 16% of the subsample analyzed, and although the polymer types identified in the present study differ somewhat from what others have reported in coastal waters off the West Coast of North America (Kashiwabara et al., 2021; Sutton et al., 2016), fibers were the majority morphotype found across studies. - pg 10
+
+Data was deposited in Dryad <https://datadryad.org/dataset/doi:10.5061/dryad.zpc866t90>
+
+Counts of microplastic particles per sample are summarized in `SA_MP_Info.xlsx` , which I've downloaded and loaded in here:
+
+```{r}
+harris2021 <- read_excel("harris2021/SA_MP_Info.xlsx")
+```
+
+```{r}
+mutate_harris2021 <- harris2021 |> 
+  mutate(
+    source = "Harris et al. 2021",
+    sample_year   = year(`Date Collected`),
+    sample_date   = `Date Collected`,
+    matrix = "seawater",
+    mp     = (`Number of particles`/100),
+    unit   = "pieces/L",
+    type   = "observations",
+    loc    = "Seattle Aquarium, Elliot Bay",
+    lat    = 47.607389,
+    lon    = -122.343972
+  ) 
+  
+```
+
+```{r}
+ps_mps <- ps_mps |>
+  bind_rows(
+    mutate_harris2021 |>
+      select(any_of(names(ps_mps)))
+  )
+```
+
+```{r}
+ggplot(ps_mps, aes(x=mp, y=matrix, color=type)) +
+  geom_beeswarm(size = 1.5) +
+  labs(
+    x = "Microplastic particles per liter",
+    y = NULL
+  ) +
+  theme_classic()
+```
+
+### Puget Sound Ecosystem Monitoring Program (PSEMP)
+
+[2022 Toxics Monitoring Synthesis](https://www.eopugetsound.org/sites/default/files/features/resources/PSEMP_2022ToxicsMonitoringSynthesis_FINAL1.1.pdf)
+
+### Pollution Tracker
+
+Coast-wide Marine Pollution Monitoring Program in British Columbia, Canada
+
+Elizabeth Ruberg, Marie Noel, Kelsey Delisle (Ocean Wise, <https://pollutiontracker.org>)
+
+[Pollution Tracker, Microplastics](https://pollutiontracker.org/contaminants/microplastics/)
+
+- Pollution Tracker Phase 1 (2015-2017) and Phase 2 (2018-2020) provide a high-quality coast wide baseline dataset
+
+- During Phases 1 (2015-2017) and 2 (2018-2020), both legacy pollutants and emerging contaminants of concern were measured in **sediment** and **mussels**
+
+- Microplastics were characterized in sediment and mussels
+
+- Phase 1 results have been summarized in Noel et al. 2022 (under review) and will be posted once published. Key results include:
+
+  - Microplastics averaged **32.6 ± 5.3 particles per kg in sediment** and 0.38 ± 0.04 particles per individual mussel
+
+  - Victoria Harbour and the North Coast were microplastics hotspots along the BC coast
+
+  - Polyester and polyethylene dominated the polymer patterns in sediment and mussels
+
+  - Analysis of Phase 2 microplastics samples and interpretation of results is in progress.
+
+### Frances Eshom-Arzadon, University of Washington School of Oceanography
+
+- Undergrad senior thesis: [Concentration of Microplastics in Beach Sediments Surrounding Seattle, Washington in the Puget Sound Estuary](https://digital.lib.washington.edu/researchworks/handle/1773/39723)
+
+- size class: 300 - 5000 um
+
+- Eshom-Arzadon found between **\~312-30 microplastic pieces per square meter of beach sediment across 12 sites**
+
+```{r}
+site <- c('alki', 'carkeek', 'goldengardens', 'howarth', 'mukilteo', 'dash', 'tolmie', 'elliot', 'discovery', 'shine', 'picnic', 'edmonds')
+
+microplastic_pieces <- c(249, 285, 135, 312, 30, 138, 111, 126, 135, 102, 114, 39)
+
+eshomarzadon <- tibble(
+  site = site, 
+  microplastic_pieces = microplastic_pieces
+  )
+
+mean(microplastic_pieces)
+median(microplastic_pieces)
+sd(microplastic_pieces)
+```
+
+```{r}
+#|label: beeswarm
+ggplot(eshomarzadon, aes(x = microplastic_pieces, y = "")) +
+  
+```
+
+- followed NOAA Marine Debris Program lab manual methods
+
+> "As part of her [senior thesis](#0) project, Eshom-Arzadon visited each location once at the same time in the tidal cycle between November and February. She scraped sediment from an area just below the wrack line, the line of debris left by the high tide. She visited beaches from Tolmie State Park near Olympia, along the Seattle and Everett shorelines and as far out as Port Ludlow on the Olympic Peninsula, a control site far from populated areas." - [Hannah Hickey, UW News](#0)
+
+### Jessica Moats, University of Washington School of Oceanography, Vertical distribution of microplastics in Hood Canal and Main Basin, Puget Sound, Washington
+
+- undergrad senior thesis
+- mentored by Kathy Newell
+- followed NOAA Marine Debris Program lab manual methods
+- 3.05x10-5 g/m3 average microplastic concentration across depths and sites
+- 1 cubic meter is 1000 liters
+- So we're looking at 3.05X10-8 grams per liter in seawater
+
+### Keely Hall, University of Washington School of Oceanography
+
+- net tows through Commencement Bay
+
+- seawater matrix
+
+- data from UW Tacoma
+
+- data from years 2017 - 2018
+
+- 63% fibers, 37% fragment in 2018
+
+- 100% fibers in 2017
+
+- \~30-4 particles per liter in 2017
+
+- \~4-12 particles per liter in 2018
+
+### [Julie Masura](https://www.tacoma.uw.edu/news/mud-bugs-andplastic), [UW Tacoma Teaching Professor](https://directory.tacoma.uw.edu/employee/jmasura?_gl=1*1795dne*_ga*MzY0NzA1ODYuMTY0MzgyNTE5MQ..*_ga_3T65WK0BM8*MTcxMzIxMjI0MS4yNS4xLjE3MTMyMTMyMzkuMC4wLjA.*_ga_JLHM9WH4JV*MTcxMzIxMjI0MS4yNS4xLjE3MTMyMTMyMzkuMC4wLjA.)
+
+### [Center for Urban Waters](https://www.tacoma.uw.edu/cuw/sources-and-distribution-marine-microplastics)
+
+[Puget Soundkeeper Microplastic Community Science Initiative](https://pugetsoundkeeper.org/maps/puget-sound-microplastic-community-science-initiative/)
+
+via EPA Microplastic Beach Sediment Protocol and [Marine Debris Tracker](https://debristracker.org/data)
+
+### [Pacific Northwest Consortium on Plastics](https://www.pnwmicroplastics.org/)
+
+Oceanography senior thesis archive, microplastics search: <https://digital.lib.washington.edu/researchworks/handle/1773/2306/discover>
+
+## Davis & Murphy 2015
+
+## Desforges et al., 2014
+
+## Martinelli et al., 2020
+
+## Baechler et al., 2020
+
+# Who studies marine microplastic impacts to marine life in the Puget Sound and Salish Sea, and what are they finding?
+
+## Harris UW Thesis 2020

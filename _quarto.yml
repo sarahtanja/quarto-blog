@@ -2,6 +2,11 @@ project:
   type: website
   output-dir: docs
 
+# auto freeze computational output
+# (see https://quarto.org/docs/projects/code-execution.html#freeze)
+execute:
+  freeze: auto
+
 website:
   title: "Sarah Tanja's Open Lab Notebook - Home"
   favicon: images/favicon.png

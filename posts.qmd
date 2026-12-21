@@ -4,12 +4,14 @@ title-block-banner: true
 page-layout: full # article, full, or custom
 listing:
   contents: 
-   - "posts/**/*.qmd" # all posts in all subdirectories
-   - "!posts/projects/anemone.qmd" # except the project listing pages
-   - "!posts/projects/coral-embryo-leachate.qmd" 
-   - "!posts/projects/coral-leachate-heat.qmd"
-   - "!posts/projects/coral-pae-temp.qmd"
-   - "!posts/projects/hershman.qmd"
+   - "posts/**/*.qmd" # all posts in all post subdirectories
+   - "projects/**/*.qmd" # all posts in all projects
+   - "!projects/anemone.qmd" # except the project listing pages
+   - "!projects/eelgrass.qmd"
+   - "!projects/embryos.qmd"
+   - "!projects/EPA506mix.qmd"
+   - "!projects/nubbins.qmd"
+   - "!projects/hershman.qmd"   
   sort: "date desc" # Sorts the posts by date in descending order
   type: table # `default`, `grid` or `table`
   fields: [date, title, subtitle, categories, description]

@@ -72,15 +72,11 @@ Sediment
 
 # Who monitors marine microplastics in Puget Sound and the Salish Sea, and what are they finding?
 
-## Seattle Aquarium
+### Harris et al., 2021 \| *Temporal Variability of Microparticles Under the Seattle Aquarium, Washington State: Documenting the Global Covid‐19 Pandemic*
 
-[Seattle Aquarium,](https://www.seattleaquarium.org/conservation/research/plastics-marine-debris/) Seattle, Washington engages in long-term monitoring of plastics and marine debris collected from their seawater intake pump and off the side of the pier where they are located.
+The [Seattle Aquarium](https://www.seattleaquarium.org/conservation/research/plastics-marine-debris/) engages in monitoring of plastics and marine debris collected through their seawater intake pump off the side of the pier where they are located. They published their data from 2019-2020 where they indicate they found **between 0.0 and 0.64 particles per liter of seawater** sampled.
 
-### Harris et al., 2021
-
-They published their data from 2019-2020 in [@harris2022], where they indicate they found **between 0.0 and 0.64 particles per liter of seawater** sampled.
-
-> Only microparticles 330 to 5000 μm (length; Masura et al., 2015) were categorized and measured due to the resolution of the microscope and camera. - @harris2022, p. 919
+> Only microparticles 330 to 5000 μm (length; Masura et al., 2015) were categorized and measured due to the resolution of the microscope and camera. - [@Harris2021-km], p. 919
 
 - Data from years 2019-2020, collected every 2 weeks
 
@@ -92,7 +88,7 @@ They published their data from 2019-2020 in [@harris2022], where they indicate t
 
 - Fibers most common
 
-- oil extraction protocol used to separate microparticles
+- oil extraction protocol used to separate microparticles, adopted from methods used by Ocean Wise plastics research team in Vancouver, Canada
 
 - lat/lon: 47°36'26.6"N, 122°20'38.3"W
 
@@ -104,7 +100,9 @@ They published their data from 2019-2020 in [@harris2022], where they indicate t
 18+21
 ```
 
+> ::: callout-caution
 > Synthetic microparticles, definitively microplastic, accounted for 16% of the subsample analyzed, and although the polymer types identified in the present study differ somewhat from what others have reported in coastal waters off the West Coast of North America (Kashiwabara et al., 2021; Sutton et al., 2016), fibers were the majority morphotype found across studies. - pg 10
+> :::
 
 Data was deposited in Dryad <https://datadryad.org/dataset/doi:10.5061/dryad.zpc866t90>
 
@@ -151,7 +149,16 @@ ggplot(ps_mps, aes(x=mp, y=matrix, color=type)) +
 
 ## Harris et al., 2023 \| *Microparticles in marine mussels at regional and localized scales across the Salish Sea, Washington*
 
-> Microparticles (MP; particles \< 5 mm) are ubiquitous in marine environments. Understanding MP concentrations at different spatial scales in the Salish Sea, Washington, USA, can provide insight into how ecologically and economically important species may be affected. We collected mussels across the Salish Sea at regional and localized scales, chemically processed tissue to assess MP contamination, and used visual and chemical analyses for particle identification. Throughout the Salish Sea, mussel MP concentrations averaged 0.75 ± 0.09 MP g 1 wet tissue. At a regional scale, we identified slight differences in concentrations and morphotypes of MP while at a localized scale these metrics were not significant and did not differ from controls. In a subset of particles, 20 % were identified as synthetic materials, which include polyethylene terephthalate (PET), polypropylene (PP), polystyrene (PS), and nylon. Differences in MP sources, heterogeneous transport of MP, and distinct shellfish feeding mechanisms may contribute to plastic contamination patterns in the Salish Sea. - Abstract,
+> Microparticles (MP; particles \< 5 mm) are ubiquitous in marine environments. Understanding MP concentrations at different spatial scales in the Salish Sea, Washington, USA, can provide insight into how ecologically and economically important species may be affected. **We collected mussels across the Salish Sea at regional and localized scales**, chemically processed tissue to assess MP contamination, and used visual and chemical analyses for particle identification. **Throughout the Salish Sea, mussel MP concentrations averaged 0.75 ± 0.09 MP g 1 wet tissue**. At a regional scale, we identified slight differences in concentrations and morphotypes of MP while at a localized scale these metrics were not significant and did not differ from controls. In a subset of particles, 20 % were identified as synthetic materials, which include polyethylene terephthalate (PET), polypropylene (PP), polystyrene (PS), and nylon. Differences in MP sources, heterogeneous transport of MP, and distinct shellfish feeding mechanisms may contribute to plastic contamination patterns in the Salish Sea. - Abstract, [@Harris2023-ho]
+
+```{r}
+harris2023_mussels 
+```
+
+```{r}
+ps_mps <- ps_mps |> 
+  bind_rows()
+```
 
 ### Puget Sound Ecosystem Monitoring Program (PSEMP)
 
@@ -258,5 +265,21 @@ Oceanography senior thesis archive, microplastics search: <https://digital.lib.w
 # Who studies marine microplastic impacts to marine life in the Puget Sound and Salish Sea, and what are they finding?
 
 ## Harris et al., 2020 \| *Impacts of microplastic vs. natural abiotic particles on the clearance rate of a marine mussel*
+
+> Scientific Significance Statement:
+>
+> Microplastic is a rising form of marine pollution and interacts with numerous organisms, such as suspension-feeding mussels. Mussels can filter microalgae, natural sediment like silt, and now, microplastic. Microplastic is known to have some negative effects on mussels at high concentrations but it remains unclear if microplastic inhibits feeding processes. We found evidence that mussel clearance rate (CR) is inhibited under high concentrations of microplastic and not by similar concentrations of other abiotic particle or current levels of microplastics in nature. Decreased mussel CRs could have important consequences at the ecosystem level, such as reducing water clarity and benthic-pelagic coupling.
+>
+> Abstract:
+>
+> In coastal habitats, mussels are exposed to microplastics (MP; plastic 0.1 μm–5 mm) and silt, two abiotic particles that are similarly sized and lack nutrition. The addition of MP or silt may change the functional response of mussels. **We measured clearance rate (CR) of Mytilus trossulus in three particle treatments (algae, MP + algae, and silt + algae) across four concentrations** to (1) determine if the effects of MP and silt are similar and (2) disentangle the effects of particle type, particle concentration, and proportion of abiotic particles. **CR decreased by 62% at high MP concentrations (\> 1250 particles mL−1) but was not affected at equivalent silt concentrations**. These findings suggest high MP concentrations inhibit mussel CR, more than expected by changes in particle concen- tration or the proportion of abiotic particles. As plastic production increases, mussel exposure to MP will increase, potentially reducing energy transfer, benthic-pelagic coupling, and water clarity. [@Harris2020-sa]
+>
+> Data Availability Statement:
+>
+> Data and metadata are available in the Dryad Repository at <https://doi.org/10.5061/dryad.vn92f3j.>
+
+- Clearance rate was tested at four concentrations:
+
+> Wild Pacific blue mussels, M. trossulus, were collected from Argyle Lagoon (48.519401, −123.013180), located on the East sideofSanJuanIslandinWashingtonState, U.S.A. Individuals with a shell length of 35 2mm were collected in September–November 2017 and held in flow through water tables at Friday Harbor Laboratories (FHL), University of Washington. -[@Harris2020-sa], pg 68
 
 ## Harris et al., 2021 \| *Microplastic changes the sinking and resuspension rates of marine mussel biodeposits*

@@ -246,7 +246,7 @@ Leah Bendell Dept. of Biological Sciences, Simon Fraser University
 
 ### Noël et al., 2022 \| *Microplastics distribution in sediment and mussels along the British Columbia Coast, Canada*
 
-Ocean Wise Pollution Tracker is a coast-wide Marine Pollution Monitoring Program in British Columbia, Canada supported by Elizabeth Ruberg, Marie Noël, and Kelsey Delisle (Ocean Wise, <https://pollutiontracker.org>). Read more about the [Pollution Tracker, Microplastics](https://pollutiontracker.org/contaminants/microplastics/).
+Ocean Wise Pollution Tracker is a coast-wide Marine Pollution Monitoring Program in British Columbia, Canada (Ocean Wise, <https://pollutiontracker.org>). Read more about the [Pollution Tracker, Microplastics](https://pollutiontracker.org/contaminants/microplastics/).
 
 - Pollution Tracker Phase 1 (2015-2017) and Phase 2 (2018-2020) provide a high-quality coast wide baseline dataset
 
@@ -254,7 +254,7 @@ Ocean Wise Pollution Tracker is a coast-wide Marine Pollution Monitoring Program
 
 - **Microplastics were characterized in sediment and mussels**
 
-- Phase 1 results have been summarized in **No**ë**l et al. 2022**.
+- Phase 1 results have been summarized in **Noël et al. 2022**.
 
   > Microplastics (MPs) were characterized in surficial marine sediment (n = 36) and mussel (n = 29) samples collected along the British Columbia (BC) coast, Canada, using visual identification and Fourier Transform Infrared Spectrometry. MPs counts averaged 32.6 ± 5.3 particles per kg in sediment and 0.38 ± 0.04 particles per individual mussel (0.24 ± 0.04 /g of tissue). Victoria Harbour and the North Coast (Prince Rupert area) were MP hotspots, likely resulting from a combination of local sources and oceanographic conditions. Microfibers \< 1000 μm dominated the pattern in both matrices (61.1 % in sediment; 65.4 % mussels) highlighting the sus- pected role of textiles in the widespread distribution of MPs in the marine environment. Overall, polyester was dominant in sediment and mussels (54.1 % and 63.5 %, respectively), followed by polyethylene (16.2 % and 11.5 %, respectively). This is the first report of MPs in sediment and mussels along the coast of BC using standardized methods. - Abstract
 

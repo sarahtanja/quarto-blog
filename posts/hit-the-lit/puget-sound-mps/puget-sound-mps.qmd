@@ -44,10 +44,10 @@ Here we will create an empty tibble that we can add observations to iteratively 
 
 ```{r}
 #|label: empty-tibble
-ps_mps <- tibble(
+micronanoplastic <- tibble(
   source = character(),
-  sample_year   = integer(),
-  sample_date   = as.Date(character()),
+  #sample_year   = integer(),
+  #sample_date   = as.Date(character()),
   matrix = character(),
   mp     = double(),
   unit   = character(),
@@ -78,7 +78,7 @@ What is a good way to compare across matrices?
 
 # Who monitors marine microplastics in Puget Sound and the Salish Sea, and what are they finding?
 
-## Seawater
+## Seattle Aquarium
 
 ### Harris et al., 2021 \| *Temporal Variability of Microparticles Under the Seattle Aquarium, Washington State: Documenting the Global Covid‐19 Pandemic*
 
@@ -111,17 +111,17 @@ Data was deposited in Dryad <https://datadryad.org/dataset/doi:10.5061/dryad.zpc
 Counts of microplastic particles per sample are summarized in `SA_MP_Info.xlsx` , which I've downloaded and loaded in here:
 
 ```{r harris2021-read}
-harris2021 <- read_excel("harris2021/SA_MP_Info.xlsx")
+harris2021_excel <- read_excel("harris2021/SA_MP_Info.xlsx")
 
-glimpse(harris2021)
+glimpse(harris2021_excel)
 ```
 
+The microparticle counts in this dataset are reported per 100 L of seawater. Notice here that we convert that count during the creation of the `harris2021` tibble by setting `` mp = (`Number of particles`/100) ``
+
 ```{r harris2021-mutate}
-harris2021_mutate <- harris2021 |> 
+harris2021 <- harris2021_excel |> 
   mutate(
     source = "Harris et al. 2021",
-    sample_year   = year(`Date Collected`),
-    sample_date   = `Date Collected`,
     matrix = "seawater",
     mp     = (`Number of particles`/100),
     unit   = "pieces/L",
@@ -130,28 +130,9 @@ harris2021_mutate <- harris2021 |>
     lat    = 47.607389,
     lon    = -122.343972
   ) 
-  
 ```
 
-```{r harris2021-bind}
-ps_mps <- ps_mps |>
-  bind_rows(
-    harris2021_mutate |>
-      select(any_of(names(ps_mps)))
-  )
-```
-
-```{r harris2021-plot}
-ggplot(ps_mps, aes(x=mp, y=matrix, color=type)) +
-  geom_beeswarm(size = 1.5) +
-  labs(
-    x = "Microplastic particles per liter",
-    y = NULL
-  ) +
-  theme_classic()
-```
-
-### Puget Sound Ecosystem Monitoring Program (PSEMP)
+## Puget Sound Ecosystem Monitoring Program (PSEMP)
 
 > Every two to four years, the Puget Sound Ecosystem Monitoring Program (PSEMP) Toxics Work Group has compiled brief summaries of toxics-related research and monitoring activities from throughout the Salish Sea. The findings detail emerging and ongoing toxic threats facing the Salish Sea, along with some examples of where conditions are improving. The synthesis received support from the Puget Sound Institute.
 
@@ -181,7 +162,47 @@ The 2026 Toxics Monitoring Synthesis covers a broad swath of toxics. Here I've p
 
   - The only significant impact observed on growth was from the pristine mixture where we observed a dose-response effect, where there was a significant growth decrease with increased concentration . Despite the lowest concentrations compared to other treatments, this mixture contained the most environmentally relevant particle types, TPs and microfibers . This may have implications for the caloric value/nutrition of these prey items necessary for predators such as gray whales and salmon . However, when analyzing behavior, we found that the bio-based plastic, PLA, had the most differences compared to controls, while the mixture demonstrated the fewest (though, this treatment did not have the same upper concentrations as PLA or TPs) . Changes in behavior due to PLA exposure highlights the need for more research surrounding environmentally relevant plastics and sustainable alternatives. - pg 57
 
-### Puget Soundkeeper \| *Microplastic Monitoring Volunteer Program*
+### Kashiwabara et al.
+
+### Tissot et al. 2025 \| *The effects of imidacloprid and polyester microfibers on the larval development of the endangered sunflower star*
+
+> **ABSTRACT**: Sea star wasting syndrome has affected numerous species of sea star, with populations of Pycnopodia helianthoides (Brandt, 1835) left most at risk. As their populations are struggling to recover, it is important to gain a better understanding of the impacts that the mul- tiple stressors in their habitats can have on their populations. Contaminant stressors in particular are of increasing importance, be- cause aquatic organisms can be exposed to a dynamic range of contaminants from nearby anthropogenic activity that may affect their future recovery efforts. This study is the first to quantify the effects of contaminant stressors on the larvae of P. helianthoides. We exposed P. helianthoides larvae to the neonicotinoid insecticide imidacloprid and polyester microfibers, both individually and in combination, **at environmentally relevant concentrations (10ng/L and 25 fibers/L, respectively)** to measure the effects of these con- taminants on their early life stages. Imidacloprid exposure resulted in stomach malformation in 10% of larvae and increased mortal- ity during early development (p\< 0.001), and all treatments resulted in increased larval lengths relative to controls (p\< 0.001). During settlement, imidacloprid resulted in more rapid settlement responses than in the controls (p\< 0.01). These findings highlight the need for further research investigating the effects of contaminant stressors to endangered organisms during reintroduction as well as a more comprehensive understanding of the effects of pesticides to nontarget organisms.
+
+- The study was conducted at Friday Harbor Laboratories in San Juan Island, Washington (48d 32m 46s N, 123d 00m 46s W).
+
+- Microfibers were prepared by cutting a used neon-green polyes- ter hoodie into ≤ 5mm strips using fabric shears and then pulsing the strips using an immersion blender in a glass container (Erdle 2022).
+
+- Fiber length was confirmed using a Nikon Eclipse 50i compound microscope, resulting in fibers of lengths \< 5mm (average 2,804.3 μm). The length of microfibers dosed in this experiment were chosen based on environmental detections (Gago et al., 2018) and were cut to the smallest size possible with available equipment.
+
+- Fibers were weathered in natural seawater (filtered to 5 μm) using UV (A and B) exposure and abrasion from a glass stir bar for one week prior to exposure.
+
+- A dose of 25 microfibers/L was cho- sen based on environmental detections (Barrows et al., 2018; Gago et al., 2018).
+
+**Table 2.** Average microfiber concentrations and lengths (22.7 fibers/L and 2804.3 μm, respectively) at sample weeks.
+
+| Treatment | Week 0 Dosed (fibers/L) | Week 0 Dosed Length (μm) | Week 0 Other (fibers/L) | Week 0 Other Length (μm) | Week 3 Dosed (fibers/L) | Week 3 Dosed Length (μm) | Week 3 Other (fibers/L) | Week 3 Other Length (μm) |
+|--------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
+| Control | N/A | N/A | 5.8 | 1751.7 | N/A | N/A | 9.4 | 3572.3 |
+| MF | 22.5 | 2869.5 | 7.5 | 3849.9 | 24.4 | 3327 | 10.6 | 3701 |
+| IMI | N/A | N/A | 6.1 | 1669.8 | N/A | N/A | 6.7 | 5742.6 |
+| IMF | 19.4 | 2823.2 | 1.1 | 6099.3 | 24.4 | 2197.5 | 6.1 | 2852 |
+
+*Note.* MF = microfiber treatment; IMI = imidacloprid treatment; IMF = imidacloprid + microfiber treatment; N/A = not applicable; Dosed = concentrations of intentionally dosed fibers; Other = unintended contamination.
+
+```{r tissot2025-treatments}
+tissot2025 <- tibble(
+  source = "Tissot et al. 2025",
+  matrix = "seawater",
+  mp     = 25,
+  unit   = "pieces/L",
+  type   = "experiments",
+  loc    = "Friday Harbor Laboratories, San Juan Island",
+  lat = 48.546111,
+  lon = -123.012778
+)
+```
+
+## Puget Soundkeeper \| *Microplastic Monitoring Volunteer Program*
 
 > From 2019 to 2020, 34 volunteers analyzed 69 **water samples** over a course of 12 microplastic training sessions. All 69 samples contained microplastics, with an average of 13 microplastics in each sample. Of the 911 microplastics found, 90% of them were *filaments* – plastic fibers that are commonly found in synthetic clothing; 6.1% of them were plastic *fragments* – small pieces of larger plastics broken down over time; and 3.3% of the microplastics were plastic *pellets* – also known as nurdles, used in the manufacturing of larger plastic objects. - [Puget Soundkeeper, Tracking the Plastic Problem](https://pugetsoundkeeper.org/2020/03/20/2019-2020-microplastic-analysis-of-puget-sound-waterways-results/)
 >
@@ -193,14 +214,66 @@ The 2026 Toxics Monitoring Synthesis covers a broad swath of toxics. Here I've p
 
 - [Puget Soundkeeper Microplastic Community Science Initiative](https://pugetsoundkeeper.org/maps/puget-sound-microplastic-community-science-initiative/)
 
-### Jessica Moats, University of Washington School of Oceanography, 
+## University of Washington Undergraduate Research
 
-- undergrad senior thesis titled "Vertical distribution of microplastics in Hood Canal and Main Basin, Puget Sound, Washington"
+### Jessica Moats, School of Oceanography
+
+- undergrad senior thesis titled ["Vertical distribution of microplastics in Hood Canal and Main Basin, Puget Sound, Washington"](https://digital.lib.washington.edu/researchworks/items/48f4cd06-9746-4013-b3bd-6cfcf38ec1b9)
 - mentored by Kathy Newell
 - followed NOAA Marine Debris Program lab manual methods
-- 3.05x10-5 g/m3 average microplastic concentration across depths and sites
+- Found an 3.05x10-5 g/m3 average microplastic concentration across depths and sites
 - 1 cubic meter is 1000 liters
-- So we're looking at 3.05X10-8 grams per liter in seawater
+- Converts to 3.05X10-8 grams per liter in seawater
+
+> Each water sample was subjected to: wet sieving; wet peroxide oxidation using iron and hydrogen peroxide to remove organic matter; density separation; and a microscope exam where microplastics were removed from the sample by hand. - pg 10
+
+> Not all locations sampled had large enough sample weights to produce non zero concentrations. Although concentrations by weight were not always non zero, microplastics were observed at all 15 sample locations (Table 1). **The average concentration of microplastics in Puget Sound is 3.05x10-5 g/m3.** It was noted that fibers were found across the water column. If larger particles were present, they were mostly observed in the samples collected above the mixed layer. - pg 10
+
+![](moats_table1.png)
+
+```{r}
+moats2019 <- tibble(
+  station_name = c(
+    "Shilshole", "Shilshole", "Shilshole", "Shilshole",
+    "Everett", "Everett", "Everett", "Everett",
+    "Hood Canal - Seabeck", "Hood Canal - Seabeck",
+    "Hood Canal - Seabeck", "Hood Canal - Seabeck",
+    "Hood Canal - Port Ludlow (1)",
+    "Hood Canal - Port Ludlow (2)",
+    "Hood Canal - Bridge",
+    "Hood Canal - Port Ludlow (Average)"
+  ),
+  sample_depth_m = c(0, 5, 15, 65, 0, 25, 50, 134, 0, 20, 50, 90, 0, 0, 0, 0),
+  volume_sampled_m3 = c(
+    123.9048087, 150, 151, 150, 224.8474, 154, 144, 183,
+    232.231019, 152, 155, 159, 240.349001, 233.9235764,
+    306.1168831, 237.1367383
+  ),
+  concentration_g_m3 = c(
+    0.00e+00, 1.49e-05, 0.00e+00, 5.27e-05,
+    8.81e-06, 1.88e-04, 0.00e+00, 0.00e+00,
+    1.64e-05, 0.00e+00, 1.61e-05, 9.13e-05,
+    9.24e-06, 3.85e-06, 4.36e-05, 6.54e-06
+  ),
+  visible_microplastics = rep(TRUE, 16)
+)
+```
+
+```{r}
+moats2019_mutate <- moats2019 |> 
+  mutate(
+    source = "Moats 2019 UW Thesis",
+    sample_year   = year(2019),
+    sample_date   = NA,
+    matrix = "seawater",
+    mp     = (`concentration_g_m3`/1000),
+    unit   = "g/L",
+    type   = "observations",
+    loc    = `station_name`,
+    lat    = NA,
+    lon    = NA
+  ) 
+```
 
 ### Keely Hall, University of Washington School of Oceanography
 
@@ -219,7 +292,9 @@ The 2026 Toxics Monitoring Synthesis covers a broad swath of toxics. Here I've p
 
 ## Sediments & Shellfish
 
-Leah Bendell Dept. of Biological Sciences, Simon Fraser University
+### [Julie Masura](https://www.tacoma.uw.edu/news/mud-bugs-andplastic), [UW Tacoma](https://directory.tacoma.uw.edu/employee/jmasura?_gl=1*1795dne*_ga*MzY0NzA1ODYuMTY0MzgyNTE5MQ..*_ga_3T65WK0BM8*MTcxMzIxMjI0MS4yNS4xLjE3MTMyMTMyMzkuMC4wLjA.*_ga_JLHM9WH4JV*MTcxMzIxMjI0MS4yNS4xLjE3MTMyMTMyMzkuMC4wLjA.)
+
+### Leah Bendell Dept. of Biological Sciences, Simon Fraser University
 
 - Alava et al. 2021
 
@@ -254,7 +329,7 @@ Ocean Wise Pollution Tracker is a coast-wide Marine Pollution Monitoring Program
 
 - **Microplastics were characterized in sediment and mussels**
 
-- Phase 1 results have been summarized in **Noël et al. 2022**.
+- Phase 1 results have been summarized in[@Noel2022-vt].
 
   > Microplastics (MPs) were characterized in surficial marine sediment (n = 36) and mussel (n = 29) samples collected along the British Columbia (BC) coast, Canada, using visual identification and Fourier Transform Infrared Spectrometry. MPs counts averaged 32.6 ± 5.3 particles per kg in sediment and 0.38 ± 0.04 particles per individual mussel (0.24 ± 0.04 /g of tissue). Victoria Harbour and the North Coast (Prince Rupert area) were MP hotspots, likely resulting from a combination of local sources and oceanographic conditions. Microfibers \< 1000 μm dominated the pattern in both matrices (61.1 % in sediment; 65.4 % mussels) highlighting the sus- pected role of textiles in the widespread distribution of MPs in the marine environment. Overall, polyester was dominant in sediment and mussels (54.1 % and 63.5 %, respectively), followed by polyethylene (16.2 % and 11.5 %, respectively). This is the first report of MPs in sediment and mussels along the coast of BC using standardized methods. - Abstract
 
@@ -293,13 +368,7 @@ sd(microplastic_pieces)
 
 > "As part of her [senior thesis](#0) project, Eshom-Arzadon visited each location once at the same time in the tidal cycle between November and February. She scraped sediment from an area just below the wrack line, the line of debris left by the high tide. She visited beaches from Tolmie State Park near Olympia, along the Seattle and Everett shorelines and as far out as Port Ludlow on the Olympic Peninsula, a control site far from populated areas." - [Hannah Hickey, UW News](#0)
 
-### [Julie Masura](https://www.tacoma.uw.edu/news/mud-bugs-andplastic), [UW Tacoma Teaching Professor](https://directory.tacoma.uw.edu/employee/jmasura?_gl=1*1795dne*_ga*MzY0NzA1ODYuMTY0MzgyNTE5MQ..*_ga_3T65WK0BM8*MTcxMzIxMjI0MS4yNS4xLjE3MTMyMTMyMzkuMC4wLjA.*_ga_JLHM9WH4JV*MTcxMzIxMjI0MS4yNS4xLjE3MTMyMTMyMzkuMC4wLjA.)
-
-### [Center for Urban Waters](https://www.tacoma.uw.edu/cuw/sources-and-distribution-marine-microplastics)
-
 ### [Pacific Northwest Consortium on Plastics](https://www.pnwmicroplastics.org/)
-
-Oceanography senior thesis archive, microplastics search: <https://digital.lib.washington.edu/researchworks/handle/1773/2306/discover>
 
 ## Davis & Murphy 2015
 
@@ -342,3 +411,60 @@ Tissot et al. pycnopodia
 - polyester microfibers
 
 - 25 microparticles / L
+
+## Raguso et al., 2026 \| *Weathering of a micro and nanosized tire particle mixture increases ingestion and growth inhibition in larval fish and juvenile mysid shrimp*
+
+> ABSTRACT: Tire erosion from driving is a major source of secondary microplastics in the ocean. Tire particles (TPs) consist of diverse components that vary depending on tire type, potentially influencing their toxicity. However, most toxicological studies have focused on single-tire types or single tire-associated chemicals, overlooking the environmental impact of multi-tire mixtures. This study investigates the behavioral and growth-related effects of environmentally relevant pristine and weathered multi-tire mixtures on two model estuarine species: the fish Inland Silverside (Menidia beryllina) and the mysid shrimp (Americamysis bahia). We exposed 5-day post- fertilization fish embryos and 7-day-old mysid shrimp to micro (1-20 μm) and nano (\< 1 μm) **TPs at four concentrations (10, 100, 1000, and 10,000 particles/mL)**, as well as to pristine and weathered leachates. Both species showed significantly higher ingestion rates for weathered TPs. Effects on growth differed between species, with the most pronounced impacts observed in response to weathered TPs. Behavioral alterations also varied, with weathering increasing the toxicity of TPs in A. bahia, but not in M. beryllina. Overall, this study shows that weathered mixed TPs have a broader impact than pristine mixed TPs, and suggests greater effects than pristine particles derived from a single-tire type in A. bahia, as evidenced by comparison with a previous study. These findings emphasize the need to move beyond testing only individual tire types, to account for aged particles, and to include multiple species in toxicity assessments to better capture species-specific responses.
+
+::: callout-caution
+The paper reports the tire-wear particle concentrations as 10, 100, 1K, and 10K pieces/mL ... but the supplementary figures 3 and 4 show that the nano particle concentrations were no more than 2.5 particles per mL and micro particles were more than 1.75M particles/mL ... these are both far from the reported concentrations and I might not be understanding or interpreting the source of these graphed data.... I should follow up with the authors to fully understand what's going on with these supplementary figures.
+:::
+
+![](raguso2026_supfigs.png)
+
+For now, we will take the reported concentrations of 10, 100, 1000, and 10,000 pieces/mL at face value. First, let's convert pieces per mL to pieces per L (where 1000mL = 1L) :
+
+```{r raguso2026-convert}
+10*1000
+100*1000
+1000*1000
+10000*1000
+```
+
+Wow, that's a lot of micro and nano plastic! Far more than what is observed...
+
+```{r raguso2026-treatments}
+raguso2026 <- tibble(
+source = "Raguso et al. 2026",
+matrix = "seawater",
+mp     = c(10000, 1e5, 1e6, 1e7),
+unit   = "pieces/L",
+weathering_state = "artificially weathered",
+type   = "experiments",
+loc    = "Oregon State University Hatfield Marine Science Center",
+lat    = 44.622837,
+lon    = -124.045670)
+```
+
+# Compile studies
+
+```{r}
+# Compile individual study datasets
+mp_studies <- list(
+  harris2021,
+  tissot2025,
+  raguso2026
+)
+
+mnps <- bind_rows(
+  micronanoplastic,
+  map(mp_studies, ~ select(.x, any_of(names(micronanoplastic))))
+)
+```
+
+# Plot
+
+```{r}
+ggplot(mnps, aes(x=mp, y=source, color=type))+
+  geom_beeswarm()
+```

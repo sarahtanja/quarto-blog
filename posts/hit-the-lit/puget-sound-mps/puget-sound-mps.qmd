@@ -45,9 +45,9 @@ Here we will create an empty tibble that we can add observations to iteratively 
 ```{r}
 #|label: empty-tibble
 micronanoplastic <- tibble(
-  source = character(),
-  #sample_year   = integer(),
-  #sample_date   = as.Date(character()),
+  ref = character(),
+  doi = character(),
+  year   = integer(),
   matrix = character(),
   mp     = double(),
   unit   = character(),
@@ -75,6 +75,14 @@ Shellfish
 - Microparticles (counts) per gram of wet weight (mp/g)
 
 What is a good way to compare across matrices?
+
+```{r}
+
+install.packages("crayon")
+library(crayon)
+
+cat(blue("ToMEx 1 dataset prepared and RDS files saved in main folder!"))
+```
 
 # Who monitors marine microplastics in Puget Sound and the Salish Sea, and what are they finding?
 
@@ -162,47 +170,7 @@ The 2026 Toxics Monitoring Synthesis covers a broad swath of toxics. Here I've p
 
   - The only significant impact observed on growth was from the pristine mixture where we observed a dose-response effect, where there was a significant growth decrease with increased concentration . Despite the lowest concentrations compared to other treatments, this mixture contained the most environmentally relevant particle types, TPs and microfibers . This may have implications for the caloric value/nutrition of these prey items necessary for predators such as gray whales and salmon . However, when analyzing behavior, we found that the bio-based plastic, PLA, had the most differences compared to controls, while the mixture demonstrated the fewest (though, this treatment did not have the same upper concentrations as PLA or TPs) . Changes in behavior due to PLA exposure highlights the need for more research surrounding environmentally relevant plastics and sustainable alternatives. - pg 57
 
-### Kashiwabara et al.
-
-### Tissot et al. 2025 \| *The effects of imidacloprid and polyester microfibers on the larval development of the endangered sunflower star*
-
-> **ABSTRACT**: Sea star wasting syndrome has affected numerous species of sea star, with populations of Pycnopodia helianthoides (Brandt, 1835) left most at risk. As their populations are struggling to recover, it is important to gain a better understanding of the impacts that the mul- tiple stressors in their habitats can have on their populations. Contaminant stressors in particular are of increasing importance, be- cause aquatic organisms can be exposed to a dynamic range of contaminants from nearby anthropogenic activity that may affect their future recovery efforts. This study is the first to quantify the effects of contaminant stressors on the larvae of P. helianthoides. We exposed P. helianthoides larvae to the neonicotinoid insecticide imidacloprid and polyester microfibers, both individually and in combination, **at environmentally relevant concentrations (10ng/L and 25 fibers/L, respectively)** to measure the effects of these con- taminants on their early life stages. Imidacloprid exposure resulted in stomach malformation in 10% of larvae and increased mortal- ity during early development (p\< 0.001), and all treatments resulted in increased larval lengths relative to controls (p\< 0.001). During settlement, imidacloprid resulted in more rapid settlement responses than in the controls (p\< 0.01). These findings highlight the need for further research investigating the effects of contaminant stressors to endangered organisms during reintroduction as well as a more comprehensive understanding of the effects of pesticides to nontarget organisms.
-
-- The study was conducted at Friday Harbor Laboratories in San Juan Island, Washington (48d 32m 46s N, 123d 00m 46s W).
-
-- Microfibers were prepared by cutting a used neon-green polyes- ter hoodie into ≤ 5mm strips using fabric shears and then pulsing the strips using an immersion blender in a glass container (Erdle 2022).
-
-- Fiber length was confirmed using a Nikon Eclipse 50i compound microscope, resulting in fibers of lengths \< 5mm (average 2,804.3 μm). The length of microfibers dosed in this experiment were chosen based on environmental detections (Gago et al., 2018) and were cut to the smallest size possible with available equipment.
-
-- Fibers were weathered in natural seawater (filtered to 5 μm) using UV (A and B) exposure and abrasion from a glass stir bar for one week prior to exposure.
-
-- A dose of 25 microfibers/L was cho- sen based on environmental detections (Barrows et al., 2018; Gago et al., 2018).
-
-**Table 2.** Average microfiber concentrations and lengths (22.7 fibers/L and 2804.3 μm, respectively) at sample weeks.
-
-| Treatment | Week 0 Dosed (fibers/L) | Week 0 Dosed Length (μm) | Week 0 Other (fibers/L) | Week 0 Other Length (μm) | Week 3 Dosed (fibers/L) | Week 3 Dosed Length (μm) | Week 3 Other (fibers/L) | Week 3 Other Length (μm) |
-|--------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
-| Control | N/A | N/A | 5.8 | 1751.7 | N/A | N/A | 9.4 | 3572.3 |
-| MF | 22.5 | 2869.5 | 7.5 | 3849.9 | 24.4 | 3327 | 10.6 | 3701 |
-| IMI | N/A | N/A | 6.1 | 1669.8 | N/A | N/A | 6.7 | 5742.6 |
-| IMF | 19.4 | 2823.2 | 1.1 | 6099.3 | 24.4 | 2197.5 | 6.1 | 2852 |
-
-*Note.* MF = microfiber treatment; IMI = imidacloprid treatment; IMF = imidacloprid + microfiber treatment; N/A = not applicable; Dosed = concentrations of intentionally dosed fibers; Other = unintended contamination.
-
-```{r tissot2025-treatments}
-tissot2025 <- tibble(
-  source = "Tissot et al. 2025",
-  matrix = "seawater",
-  mp     = 25,
-  unit   = "pieces/L",
-  type   = "experiments",
-  loc    = "Friday Harbor Laboratories, San Juan Island",
-  lat = 48.546111,
-  lon = -123.012778
-)
-```
-
-## Puget Soundkeeper \| *Microplastic Monitoring Volunteer Program*
+### Puget Soundkeeper \| *Microplastic Monitoring Volunteer Program*
 
 > From 2019 to 2020, 34 volunteers analyzed 69 **water samples** over a course of 12 microplastic training sessions. All 69 samples contained microplastics, with an average of 13 microplastics in each sample. Of the 911 microplastics found, 90% of them were *filaments* – plastic fibers that are commonly found in synthetic clothing; 6.1% of them were plastic *fragments* – small pieces of larger plastics broken down over time; and 3.3% of the microplastics were plastic *pellets* – also known as nurdles, used in the manufacturing of larger plastic objects. - [Puget Soundkeeper, Tracking the Plastic Problem](https://pugetsoundkeeper.org/2020/03/20/2019-2020-microplastic-analysis-of-puget-sound-waterways-results/)
 >
@@ -331,7 +299,7 @@ Ocean Wise Pollution Tracker is a coast-wide Marine Pollution Monitoring Program
 
 - Phase 1 results have been summarized in[@Noel2022-vt].
 
-  > Microplastics (MPs) were characterized in surficial marine sediment (n = 36) and mussel (n = 29) samples collected along the British Columbia (BC) coast, Canada, using visual identification and Fourier Transform Infrared Spectrometry. MPs counts averaged 32.6 ± 5.3 particles per kg in sediment and 0.38 ± 0.04 particles per individual mussel (0.24 ± 0.04 /g of tissue). Victoria Harbour and the North Coast (Prince Rupert area) were MP hotspots, likely resulting from a combination of local sources and oceanographic conditions. Microfibers \< 1000 μm dominated the pattern in both matrices (61.1 % in sediment; 65.4 % mussels) highlighting the sus- pected role of textiles in the widespread distribution of MPs in the marine environment. Overall, polyester was dominant in sediment and mussels (54.1 % and 63.5 %, respectively), followed by polyethylene (16.2 % and 11.5 %, respectively). This is the first report of MPs in sediment and mussels along the coast of BC using standardized methods. - Abstract
+  > **ABSTRACT**: Microplastics (MPs) were characterized in surficial marine sediment (n = 36) and mussel (n = 29) samples collected along the British Columbia (BC) coast, Canada, using visual identification and Fourier Transform Infrared Spectrometry. MPs counts averaged 32.6 ± 5.3 particles per kg in sediment and 0.38 ± 0.04 particles per individual mussel (0.24 ± 0.04 /g of tissue). Victoria Harbour and the North Coast (Prince Rupert area) were MP hotspots, likely resulting from a combination of local sources and oceanographic conditions. Microfibers \< 1000 μm dominated the pattern in both matrices (61.1 % in sediment; 65.4 % mussels) highlighting the sus- pected role of textiles in the widespread distribution of MPs in the marine environment. Overall, polyester was dominant in sediment and mussels (54.1 % and 63.5 %, respectively), followed by polyethylene (16.2 % and 11.5 %, respectively). This is the first report of MPs in sediment and mussels along the coast of BC using standardized methods.
 
 - Key results include:
 
@@ -340,6 +308,10 @@ Ocean Wise Pollution Tracker is a coast-wide Marine Pollution Monitoring Program
   - Victoria Harbour and the North Coast were microplastics hotspots along the BC coast
 
   - Polyester and polyethylene dominated the polymer patterns in sediment and mussels
+
+```{r noel2022-samples}
+
+```
 
 ### Frances Eshom-Arzadon, University of Washington School of Oceanography undergraduate senior thesis
 
@@ -400,17 +372,43 @@ sd(microplastic_pieces)
 
 ## Harris et al., 2021 \| *Microplastic changes the sinking and resuspension rates of marine mussel biodeposits*
 
-Raguso et al.
+## Tissot et al. 2025 \| *The effects of imidacloprid and polyester microfibers on the larval development of the endangered sunflower star*
 
-- 10, 100, 1k, 10k particles/mL
+> **ABSTRACT**: Sea star wasting syndrome has affected numerous species of sea star, with populations of Pycnopodia helianthoides (Brandt, 1835) left most at risk. As their populations are struggling to recover, it is important to gain a better understanding of the impacts that the mul- tiple stressors in their habitats can have on their populations. Contaminant stressors in particular are of increasing importance, be- cause aquatic organisms can be exposed to a dynamic range of contaminants from nearby anthropogenic activity that may affect their future recovery efforts. This study is the first to quantify the effects of contaminant stressors on the larvae of P. helianthoides. We exposed P. helianthoides larvae to the neonicotinoid insecticide imidacloprid and polyester microfibers, both individually and in combination, **at environmentally relevant concentrations (10ng/L and 25 fibers/L, respectively)** to measure the effects of these con- taminants on their early life stages. Imidacloprid exposure resulted in stomach malformation in 10% of larvae and increased mortal- ity during early development (p\< 0.001), and all treatments resulted in increased larval lengths relative to controls (p\< 0.001). During settlement, imidacloprid resulted in more rapid settlement responses than in the controls (p\< 0.01). These findings highlight the need for further research investigating the effects of contaminant stressors to endangered organisms during reintroduction as well as a more comprehensive understanding of the effects of pesticides to nontarget organisms.
 
-Tissot et al. pycnopodia
+- The study was conducted at Friday Harbor Laboratories in San Juan Island, Washington (48d 32m 46s N, 123d 00m 46s W).
 
-- Mentored by Elise Granek and Jason Hodin
+- Microfibers were prepared by cutting a used neon-green polyes- ter hoodie into ≤ 5mm strips using fabric shears and then pulsing the strips using an immersion blender in a glass container (Erdle 2022).
 
-- polyester microfibers
+- Fiber length was confirmed using a Nikon Eclipse 50i compound microscope, resulting in fibers of lengths \< 5mm (average 2,804.3 μm). The length of microfibers dosed in this experiment were chosen based on environmental detections (Gago et al., 2018) and were cut to the smallest size possible with available equipment.
 
-- 25 microparticles / L
+- Fibers were weathered in natural seawater (filtered to 5 μm) using UV (A and B) exposure and abrasion from a glass stir bar for one week prior to exposure.
+
+- A dose of 25 microfibers/L was cho- sen based on environmental detections (Barrows et al., 2018; Gago et al., 2018).
+
+**Table 2.** Average microfiber concentrations and lengths (22.7 fibers/L and 2804.3 μm, respectively) at sample weeks.
+
+| Treatment | Week 0 Dosed (fibers/L) | Week 0 Dosed Length (μm) | Week 0 Other (fibers/L) | Week 0 Other Length (μm) | Week 3 Dosed (fibers/L) | Week 3 Dosed Length (μm) | Week 3 Other (fibers/L) | Week 3 Other Length (μm) |
+|--------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
+| Control | N/A | N/A | 5.8 | 1751.7 | N/A | N/A | 9.4 | 3572.3 |
+| MF | 22.5 | 2869.5 | 7.5 | 3849.9 | 24.4 | 3327 | 10.6 | 3701 |
+| IMI | N/A | N/A | 6.1 | 1669.8 | N/A | N/A | 6.7 | 5742.6 |
+| IMF | 19.4 | 2823.2 | 1.1 | 6099.3 | 24.4 | 2197.5 | 6.1 | 2852 |
+
+*Note.* MF = microfiber treatment; IMI = imidacloprid treatment; IMF = imidacloprid + microfiber treatment; N/A = not applicable; Dosed = concentrations of intentionally dosed fibers; Other = unintended contamination.
+
+```{r tissot2025-treatments}
+tissot2025 <- tibble(
+  source = "Tissot et al. 2025",   
+  matrix = "seawater",   
+  mp     = 25,   
+  unit   = "pieces/L",   
+  type   = "experiments",   
+  loc    = "Friday Harbor Laboratories, San Juan Island",   
+  lat = 48.546111,   lon = -123.012778 )
+```
+
+## Kashiwabara et al.
 
 ## Raguso et al., 2026 \| *Weathering of a micro and nanosized tire particle mixture increases ingestion and growth inhibition in larval fish and juvenile mysid shrimp*
 
@@ -444,6 +442,71 @@ type   = "experiments",
 loc    = "Oregon State University Hatfield Marine Science Center",
 lat    = 44.622837,
 lon    = -124.045670)
+```
+
+# ToMEx_AquaticOrganisms
+
+<https://github.com/SCCWRP/ToMEx_AquaticOrganisms>
+
+```{r}
+tomex <- read_csv("tomex/AquaticOrganisms_Clean_final.csv")
+
+glimpse(tomex)
+```
+
+```{r}
+tomex_filtered <- tomex |> 
+  filter(environment == "Marine",
+         exposure.media == "seawater")
+
+n_distinct(tomex_filtered$doi, na.rm=TRUE)
+
+tomex_filtered |> 
+distinct(doi, authors, year)
+```
+
+Ok... so there are 12 distinct studies included in the ToMex database that are from marine aquatic organisms that used seawater as the dose medium. That's not an unreasonable number of studies to wade through.
+
+First let's see if we should disclude any that are organisms not relevant to Puget Sound.
+
+```{r}
+tomex_filtered |> 
+  distinct(authors, year, genus, species, organism.group)
+```
+
+```{r}
+taxa_lookup <- tribble(
+  ~genus,          ~species,           ~common_name,           ~native_geographic_region,
+  "Mytilus",       "galloprovincialis", "Mediterranean mussel", "Mediterranean and Northeast Atlantic",
+  "Acanthochromis", "polyacanthus",     "Spiny chromis",        "Western Pacific",
+  "Sparus",        "aurata",           "Gilthead seabream",    "Mediterranean and Northeast Atlantic",
+  "Perna",         "viridis",          "Asian green mussel",   "Indo-Pacific",
+  "Mytilus",       "edulis",           "Blue mussel",          "North Atlantic",
+  "Nephrops",      "norvegicus",       "Norway lobster",       "Northeast Atlantic and Mediterranean",
+  "Dicentrarchus", "labrax",           "European seabass",     "Northeast Atlantic and Mediterranean",
+  "Acipenser",     "transmontanus",    "White sturgeon",       "Northeast Pacific",
+  "Corbicula",     "fluminea",         "Asian clam",           "Asia",
+  "Bathygobius",   "krefftii",         "Krefft's goby",        "Eastern Australia",
+  "Lytechinus",    "variegatus",       "Variegated sea urchin", "Western Atlantic and Caribbean",
+  "Perna",         "perna",            "Brown mussel",         "Tropical and subtropical Atlantic and western Indian Ocean",
+  "Oryzias",       "melastigma",       "Marine medaka",        "South Asia"
+)
+
+tomex_filtered <- tomex_filtered |> 
+  left_join(taxa_lookup)
+
+tomex_filtered |> 
+  distinct(genus, species, common_name)
+```
+
+Well I'm not sure that helps, it seems the White sturgeon (*Acipenser transmontanus*) is the only native species to the Puget Sound. The Asian clams (*Corbicula fluminea*) are a freshwater invader present in fresh to low salinity margins (0-5 PSU).
+
+## Rochman et al., 2017 \| *Direct and indirect effects of different types of microplastics on freshwater prey (Corbicula fluminea) and their predator (Acipenser transmontanus)*
+
+> **ABSTRACT:** We examined whether environmentally relevant concentrations of different types of microplastics, with or without PCBs, directly affect freshwater prey and indirectly affect their predators. Asian clams (*Corbicula fluminea*) were exposed to environmentally relevant concentrations of polyethylene terephthalate (PET), polyethylene, polyvinylchloride (PVC) or polystyrene with and without polychlorinated biphenyls (PCBs) for 28 days. Their predators, white sturgeon (*Acipenser transmontanus*), were exposed to clams from each treatment for 28 days. In both species, we examined bioaccumulation of PCBs and effects (i.e., immunohistochemistry, histology, behavior, condition, mortality) across several levels of biological organization. PCBs were not detected in prey or predator, and thus differences in bioaccumulation of PCBs among polymers and biomagnification in predators could not be measured. One of the main objectives of this study was to test the hypothesis that bioaccumulation of PCBs would differ among polymer types. Because we could not answer this question experimentally, a bioaccumulation model was run and predicted that concentrations of PCBs in clams exposed to polyethylene and polystyrene would be greater than PET and PVC. Observed effects, although subtle, seemed to be due to microplastics rather than PCBs alone. For example, histopathology showed tubular dilation in clams exposed to microplastics with PCBs, with only mild effects in clams exposed to PCBs alone.
+
+```{r}
+
 ```
 
 # Compile studies

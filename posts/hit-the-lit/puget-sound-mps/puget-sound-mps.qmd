@@ -74,15 +74,15 @@ Shellfish
 - Microparticles (counts) per individual shellfish (mp/shellfish)
 - Microparticles (counts) per gram of wet weight (mp/g)
 
+::: callout-important
 What is a good way to compare across matrices?
 
-```{r}
+Checkout [ToMEx_AquaticOrganisms](https://github.com/SCCWRP/ToMEx_AquaticOrganisms/tree/master)
 
-install.packages("crayon")
-library(crayon)
+When a study reports mass but not particle count, or vice versa, ToMEx estimates the mass of one particle from its size and shape, then applies the reported particle density to estimate its mass. It uses that estimate to convert between counts and mass, and labels values as reported or converted. The code prefers measured over nominal values where both are available.
 
-cat(blue("ToMEx 1 dataset prepared and RDS files saved in main folder!"))
-```
+The common denominator is **within each medium and metric** (e.g., particles/mL of water or particles/kg of sediment); it does not make water and sediment doses directly equivalent.
+:::
 
 # Who monitors marine microplastics in Puget Sound and the Salish Sea, and what are they finding?
 
